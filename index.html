@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>향산 탐험대</title>
+<meta name="claude:search" content="세금, 한자, 영어, 수학 문제를 풀며 김포 향산리를 지키는 어린이 서바이벌 퀴즈 게임 모음입니다. 과목을 고르고, 돌아다니며 문제를 푸는 탐험 놀이나 문제를 맞혀 소방서, 도서관, 버스 정류장, 5호선 향산역을 짓는 마을 짓기 놀이 중 하나를 골라 시작합니다. 영어 마을 짓기에서는 에펠탑, 빅벤, 피라미드 같은 세계 명소를 짓습니다. 영어와 수학은 1~6학년, 한자는 8급~5급으로 고를 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d3a43;--yel:#ffc83d;--red:#e0533d;--sky:#bfe6f2;--grass:#9fd3a8;--card:#fffdf5;--l5:#996cac;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--sky);color:var(--ink);font:16px/1.5 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(#9fd8ee 0%,#cdeef6 46%,var(--grass) 46.2%,#8cc897 100%)}
+#scene svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100%,1100px);height:auto}
+.train{animation:ride 14s linear infinite}
+@keyframes ride{from{transform:translateX(-520px)}to{transform:translateX(1500px)}}
+.bird{animation:fly 22s linear infinite}
+@keyframes fly{from{transform:translate(-120px,0)}to{transform:translate(1250px,-40px)}}
+</style>
+<div id="scene" aria-hidden="true">
+<svg viewBox="0 0 1100 700" preserveAspectRatio="xMidYMax slice">
+ <circle cx="930" cy="110" r="54" fill="#ffe07a"/><circle cx="930" cy="110" r="78" fill="#ffe07a" opacity=".25"/>
+ <g class="bird" fill="none" stroke="#1d3a43" stroke-width="4" stroke-linecap="round"><path d="M60 120q14-14 28 0q14-14 28 0"/><path d="M110 150q10-10 20 0q10-10 20 0"/></g>
+ <g fill="#e9eef2" stroke="#1d3a43" stroke-width="3">
+  <rect x="40" y="200" width="90" height="140"/><rect x="150" y="170" width="90" height="170"/><rect x="760" y="185" width="90" height="155"/><rect x="870" y="210" width="90" height="130"/><rect x="975" y="175" width="90" height="165"/>
+ </g>
+ <g fill="#8fb6cc">
+  <rect x="56" y="220" width="18" height="12"/><rect x="96" y="220" width="18" height="12"/><rect x="56" y="250" width="18" height="12"/><rect x="96" y="250" width="18" height="12"/><rect x="56" y="280" width="18" height="12"/><rect x="96" y="280" width="18" height="12"/>
+  <rect x="166" y="190" width="18" height="12"/><rect x="206" y="190" width="18" height="12"/><rect x="166" y="220" width="18" height="12"/><rect x="206" y="220" width="18" height="12"/><rect x="166" y="250" width="18" height="12"/><rect x="206" y="250" width="18" height="12"/><rect x="166" y="280" width="18" height="12"/><rect x="206" y="280" width="18" height="12"/>
+  <rect x="776" y="205" width="18" height="12"/><rect x="816" y="205" width="18" height="12"/><rect x="776" y="235" width="18" height="12"/><rect x="816" y="235" width="18" height="12"/><rect x="776" y="265" width="18" height="12"/><rect x="816" y="265" width="18" height="12"/>
+  <rect x="886" y="230" width="18" height="12"/><rect x="926" y="230" width="18" height="12"/><rect x="886" y="260" width="18" height="12"/><rect x="926" y="260" width="18" height="12"/>
+  <rect x="991" y="195" width="18" height="12"/><rect x="1031" y="195" width="18" height="12"/><rect x="991" y="225" width="18" height="12"/><rect x="1031" y="225" width="18" height="12"/><rect x="991" y="255" width="18" height="12"/><rect x="1031" y="255" width="18" height="12"/>
+ </g>
+ <g fill="#b9c1c8" stroke="#1d3a43" stroke-width="3"><rect x="120" y="300" width="16" height="52"/><rect x="380" y="300" width="16" height="52"/><rect x="640" y="300" width="16" height="52"/><rect x="900" y="300" width="16" height="52"/></g>
+ <rect x="-10" y="284" width="1120" height="20" fill="#dfe5ea" stroke="#1d3a43" stroke-width="3"/><rect x="-10" y="284" width="1120" height="5" fill="#996cac"/>
+ <g class="train" stroke="#1d3a43" stroke-width="3">
+  <rect x="0" y="246" width="110" height="38" rx="14" fill="#fff"/><rect x="114" y="246" width="110" height="38" rx="6" fill="#fff"/><rect x="228" y="246" width="110" height="38" rx="6" fill="#fff"/>
+  <g fill="#5b7fa6" stroke="none"><rect x="14" y="254" width="20" height="12"/><rect x="42" y="254" width="20" height="12"/><rect x="70" y="254" width="20" height="12"/><rect x="128" y="254" width="20" height="12"/><rect x="156" y="254" width="20" height="12"/><rect x="184" y="254" width="20" height="12"/><rect x="242" y="254" width="20" height="12"/><rect x="270" y="254" width="20" height="12"/><rect x="298" y="254" width="20" height="12"/></g>
+  <g fill="#996cac" stroke="none"><rect x="2" y="272" width="106" height="5"/><rect x="116" y="272" width="106" height="5"/><rect x="230" y="272" width="106" height="5"/></g>
+ </g>
+ <path d="M0 352h1100v26H0z" fill="#737b81"/><path d="M0 365h1100" stroke="#f3c84b" stroke-width="3" stroke-dasharray="22 18"/>
+ <g stroke="#1d3a43" stroke-width="3"><circle cx="300" cy="430" r="34" fill="#6fbf73"/><rect x="295" y="460" width="10" height="26" fill="#8b5a35"/><circle cx="820" cy="450" r="30" fill="#f6c1d3"/><rect x="815" y="476" width="10" height="24" fill="#8b5a35"/><circle cx="560" cy="470" r="26" fill="#6fbf73"/><rect x="555" y="492" width="10" height="22" fill="#8b5a35"/></g>
+</svg>
+</div>
+
+<style>
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 14px max(84px,calc(env(safe-area-inset-bottom) + 70px))}
+.kick{font:15px 'Black Han Sans','Noto Sans KR',sans-serif;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 16px;box-shadow:0 4px 0 var(--ink)}
+h1{margin:10px 0 2px;font:clamp(46px,13vw,84px)/1.02 'Black Han Sans','Noto Sans KR',sans-serif;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);letter-spacing:.02em;text-align:center}
+.rib{display:inline-block;transform:rotate(-2deg);background:var(--yel);border:3px solid var(--ink);border-radius:10px;padding:4px 16px;font:clamp(17px,4.6vw,24px) 'Black Han Sans','Noto Sans KR',sans-serif;box-shadow:0 5px 0 var(--ink);margin-bottom:18px}
+.panel{width:100%;max-width:760px;background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:16px 16px 18px}
+.slab{font:19px 'Black Han Sans','Noto Sans KR',sans-serif;margin:2px 0 10px;display:flex;align-items:center;gap:8px}
+.slab b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:16px 'Black Han Sans',sans-serif}
+</style>
+<main>
+ <span class="kick">김포 향산초 공부 놀이</span>
+ <h1>향산 탐험대</h1>
+ <span class="rib">무엇을 공부하며 놀까요?</span>
+ <div class="panel">
+  <style>
+  .subs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  @media(max-width:560px){.subs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .sb,.md{appearance:none;font:inherit;color:inherit;text-align:left;cursor:pointer;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:10px;display:flex;gap:10px;align-items:center;min-height:76px;transition:transform .08s}
+  .sb:active,.md:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .sb[aria-pressed=true],.md[aria-pressed=true]{background:#fff3c4;outline:4px solid var(--yel);outline-offset:-1px}
+  .sb:focus-visible,.md:focus-visible,#go:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+  .gl{flex:none;width:50px;height:50px;border-radius:14px;border:3px solid var(--ink);display:grid;place-items:center;color:#fff;font:26px/1 'Black Han Sans','Noto Sans KR',sans-serif}
+  .gl.s{font-family:'Noto Serif KR','Noto Serif CJK KR',serif;font-weight:900;font-size:28px}
+  .sb strong,.md strong{display:block;font:20px/1.1 'Black Han Sans','Noto Sans KR',sans-serif}
+  .sb small,.md small{display:block;font:700 12.5px/1.35 'Noto Sans KR',sans-serif;color:#4c6670;margin-top:3px}
+  .mds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+  @media(max-width:460px){.mds{grid-template-columns:1fr}}
+  .md svg{flex:none;width:52px;height:52px}
+  .sep{height:16px}
+  #go{display:block;width:100%;margin-top:16px;appearance:none;cursor:pointer;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);font:clamp(24px,6.5vw,30px) 'Black Han Sans','Noto Sans KR',sans-serif;padding:12px}
+  #go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+  #pick{margin:10px 2px 0;font:700 13.5px/1.5 'Noto Sans KR',sans-serif;color:#4c6670;text-align:center}
+  #recB{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;appearance:none;cursor:pointer;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:99px;box-shadow:0 4px 0 var(--ink);font:18px 'Black Han Sans','Noto Sans KR',sans-serif;padding:8px 20px;min-height:46px}
+  #recB svg{width:22px;height:22px}
+  #gbar{margin:14px 0 0;border-top:2px dashed #c9cfc9;padding-top:12px;text-align:center}
+  #gtxt{margin:0 0 8px;font:700 13.5px/1.5 'Noto Sans KR',sans-serif;color:#4c6670}
+  .gbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  #gin,#gout{display:inline-flex;align-items:center;gap:8px;appearance:none;cursor:pointer;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 var(--ink);font:700 15px 'Noto Sans KR',sans-serif;padding:8px 16px;min-height:44px}
+  #gin svg{width:20px;height:20px}
+  #gin[hidden],#gout[hidden]{display:none}
+  #recB:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+  </style>
+  <div class="slab"><b>1</b>과목 고르기</div>
+  <div class="subs" id="subs" role="group" aria-label="과목"></div>
+  <div class="sep"></div>
+  <div class="slab"><b>2</b>놀이 방법 고르기</div>
+  <div class="mds" id="mds" role="group" aria-label="놀이 방법">
+   <button class="md" data-m="play" aria-pressed="false">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#2f8fb3" stroke="#1d3a43" stroke-width="3"/><path d="M26 9l6 17-6 17-6-17z" fill="#fff" stroke="#1d3a43" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 9l6 17H20z" fill="#e0533d" stroke="#1d3a43" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <span><strong>돌아다니며 풀기</strong><small id="mdp">구슬을 먹으며 문제를 풀고 괴물을 막아요</small></span>
+   </button>
+   <button class="md" data-m="town" aria-pressed="false">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="3" width="46" height="46" rx="12" fill="#ffc83d" stroke="#1d3a43" stroke-width="3"/><path d="M12 42V22h12v20M28 42V14h12v28" fill="#fff" stroke="#1d3a43" stroke-width="2.5"/><path d="M15 27h6M15 33h6M31 19h6M31 25h6M31 31h6" stroke="#5b7fa6" stroke-width="3"/><path d="M8 42h36" stroke="#1d3a43" stroke-width="3"/></svg>
+    <span><strong>마을 짓기</strong><small id="mdt">문제를 맞혀 향산리에 건물을 지어요 · 5호선 향산역과 버스까지</small></span>
+   </button>
+  </div>
+  <button id="go">출발!</button>
+  <p id="pick"></p>
+  <div id="gbar" hidden><p id="gtxt"></p><div class="gbtns"><button id="gin" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.2a11 11 0 0 0 0 9.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>구글로 로그인</button><button id="gout" type="button" hidden>로그아웃</button></div></div>
+  <button id="recB" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>내 기록 보기</button>
+ </div>
+</main>
+<style>
+#rec{position:fixed;inset:0;z-index:20;background:rgba(19,40,47,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 12px 90px}
+#rec[hidden]{display:none}
+.rp{width:100%;max-width:780px;background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:16px}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.rh h2{margin:0;font:28px 'Black Han Sans','Noto Sans KR',sans-serif}
+.rp button{appearance:none;cursor:pointer;font:700 14px 'Noto Sans KR',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);padding:8px 14px;min-height:42px}
+.rp button:focus-visible,.rp input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rp .ttl{font:19px 'Black Han Sans','Noto Sans KR',sans-serif;margin:16px 0 8px}
+.bests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.bests{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:8px 10px}
+.bc small{display:block;font:700 12px/1.35 'Noto Sans KR',sans-serif;color:#4c6670}
+.bc b{display:block;font:24px/1.15 'Black Han Sans','Noto Sans KR',sans-serif}
+.bc.none b{color:#9aa8ad}
+#recent details{border:2.5px solid var(--ink);border-radius:12px;background:#fff;margin-bottom:6px}
+#recent summary{cursor:pointer;list-style:none;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font:700 13.5px/1.4 'Noto Sans KR',sans-serif}
+#recent summary::-webkit-details-marker{display:none}
+#recent summary .s{font:20px 'Black Han Sans',sans-serif;grid-row:span 2;align-self:center;min-width:64px}
+#recent summary .d{color:#4c6670;font-weight:500;font-size:12.5px}
+#recent .wr{padding:0 12px 10px;font:500 13.5px/1.5 'Noto Sans KR',sans-serif}
+#recent .wr div{border-top:1px dashed #c9cfc9;padding:5px 0}
+#recent .wr span{color:#2a7a4f;font-weight:700;margin-left:6px}
+.empty{font:700 14px 'Noto Sans KR',sans-serif;color:#4c6670;padding:8px 2px}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#recMsg,#cmsg{font:700 13px 'Noto Sans KR',sans-serif;color:#4c6670;margin:8px 2px 0;min-height:1em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{padding:6px 10px;min-height:38px;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--yel)}
+#crank{margin:0;padding:0;list-style:none}
+#tlist details{border:2.5px solid var(--ink);border-radius:12px;background:#fff;margin-bottom:6px}
+#tlist summary{cursor:pointer;padding:8px 12px;font:700 14px/1.45 'Noto Sans KR',sans-serif}
+#tlist summary small{display:block;color:#4c6670;font-weight:500;font-size:12.5px}
+#tlist .tb{padding:0 12px 10px;font:500 13px/1.55 'Noto Sans KR',sans-serif}
+#tlist .tb b{font-weight:900}
+#crank li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:6px 10px;margin-bottom:6px;font:700 14px 'Noto Sans KR',sans-serif}
+#crank li i{font:18px 'Black Han Sans',sans-serif;font-style:normal;text-align:center}
+#crank li.me{background:#fff3c4}
+#crank li b{font:20px 'Black Han Sans',sans-serif}
+#crank li small{display:block;color:#4c6670;font-weight:500;font-size:12px}
+.up{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.up input{flex:1 1 140px;font:700 16px 'Noto Sans KR',sans-serif;border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;min-height:42px;background:#fff;color:var(--ink)}
+.note{font:500 13px/1.5 'Noto Sans KR',sans-serif;color:#4c6670;margin:0 2px 8px}
+</style>
+<div id="rec" hidden role="dialog" aria-modal="true" aria-labelledby="recT">
+ <div class="rp">
+  <div class="rh"><h2 id="recT">내 기록</h2><button id="recX" type="button">닫기</button></div>
+  <p class="note">이 기기에서 끝낸 게임이 저장돼요. 틀린 문제는 기록을 눌러 다시 볼 수 있어요.</p>
+  <div class="ttl">과목별 최고 점수</div>
+  <div class="bests" id="bests"></div>
+  <div class="ttl">최근 기록</div>
+  <div id="recent"></div>
+  <div class="rbtns"><button id="recCopy" type="button">표로 복사하기</button><button id="recDel" type="button">기록 지우기</button></div>
+  <p id="recMsg" role="status"></p>
+  <p id="cloudMsg" class="note" hidden></p>
+  <section id="cls" hidden>
+   <div class="ttl">우리 반 순위</div>
+   <p class="note">이 게임 링크를 함께 쓰는 사람끼리 보여요. 이름 대신 별명이 올라가요.</p>
+   <div class="tabs" id="ctabs" role="group" aria-label="순위 볼 놀이"></div>
+   <ol id="crank"></ol>
+   <div class="up"><input id="nick" maxlength="10" placeholder="별명 (10자까지)" aria-label="별명"><button id="upB" type="button">내 최고 기록 올리기</button></div>
+   <p id="cmsg" role="status"></p>
+  </section>
+  <div class="rbtns"><button id="tchB" type="button" hidden>선생님 보기</button></div>
+  <section id="tch" hidden>
+   <div class="ttl">선생님 보기</div>
+   <p class="note">구글로 로그인해서 게임을 한 학생들의 기록이에요. 이름을 누르면 과목별 최고 점수와 최근 기록이 보여요.</p>
+   <div id="tlist"></div>
+   <div class="rbtns"><button id="tcopy" type="button">전체 기록 표로 복사하기</button></div>
+   <p id="tmsg" role="status"></p>
+  </section>
+ </div>
+</div>
+<script>/* ---------- 구글 로그인 기록 (Firebase) ---------- */
+window.HSC=window.HSC||(()=>{const CFG={"apiKey": "AIzaSyCH9AHWv1iLa3WnsrO4t00pSW3YpwbP1hw", "authDomain": "hyangsan-explorers.firebaseapp.com", "projectId": "hyangsan-explorers", "storageBucket": "hyangsan-explorers.firebasestorage.app", "messagingSenderId": "192440037905", "appId": "1:192440037905:web:ccc2059d5d5f532d4cf7b0", "databaseURL": "https://hyangsan-explorers-default-rtdb.asia-southeast1.firebasedatabase.app"};
+ const can=()=>/^https?:$/.test(location.protocol)&&!(window.claude&&typeof window.claude.use==='function');
+ const canGoogle=()=>can()&&!window.AndroidTTS;
+ let ready=null;
+ const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)});
+ async function lib(){if(!ready)ready=(async()=>{const b='https://www.gstatic.com/firebasejs/10.12.2/';if(!window.firebase)await load(b+'firebase-app-compat.js');if(!firebase.auth)await load(b+'firebase-auth-compat.js');if(!firebase.database)await load(b+'firebase-database-compat.js');if(!firebase.apps.length)firebase.initializeApp(CFG);const a=firebase.auth();if(a.authStateReady)await a.authStateReady();return a})();try{return await ready}catch(e){ready=null;throw e}}
+ const user=async()=>{const a=await lib();const u=a.currentUser;return u&&!u.isAnonymous?u:null};
+ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+ const getNick=()=>ls('hs-hub-nick')||'';
+ const on=()=>ls('hs-g-on')==='1';
+ const upSet=()=>{try{const a=JSON.parse(ls('hs-rec-up')||'[]');return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}};
+ const markUp=k=>{const s=upSet();s.add(k);ls('hs-rec-up',JSON.stringify([...s].slice(-600)))};
+ async function pushRec(r){const u=await user();if(!u)return false;const db=firebase.database(),nick=getNick().slice(0,12),t=Math.floor(+r.t||Date.now());
+  const rec={g:String(r.g),lv:String(r.lv||'').slice(0,30),sc:r.sc|0,sec:r.sec|0,ok:r.ok|0,n:r.n|0,w:r.w?1:0,who:String(r.who||'solo'),t};
+  if(r.nt!=null){rec.nb=r.nb|0;rec.nt=r.nt|0}if(Array.isArray(r.wr)&&r.wr.length)rec.wr=r.wr.slice(0,8).map(w=>({q:String(w.q||'').slice(0,140),a:String(w.a||'').slice(0,80)}));
+  await db.ref(`hs/rec/${u.uid}/${t}`).set(rec);markUp(u.uid+':'+t);
+  if(nick){const ref=db.ref(`hs/best/${rec.g}/${u.uid}`),cur=(await ref.get()).val();const keep=cur&&(cur.sc|0)>=rec.sc;
+   if(!cur||!keep||cur.nick!==nick)await ref.set({sc:keep?cur.sc|0:rec.sc,nick,lv:keep?String(cur.lv||''):rec.lv,t:keep?cur.t||t:t})}
+  return true}
+ async function syncLocal(list){const u=await user();if(!u)return 0;const s=upSet();let n=0;for(const r of list){if(n>=60)break;if(s.has(u.uid+':'+Math.floor(+r.t)))continue;try{await pushRec(r);n++}catch(e){break}}return n}
+ return{can,canGoogle,lib,user,pushRec,syncLocal,on,getNick,ls}})();
+</script>
+<script>
+{
+ const SUB=[
+  {id:'tax',name:'세금',sub:'3학년 사회 · 150문제',gl:'세',bg:'#e0533d',play:'향산리를 돌아다니며 세금 퀴즈를 풀어요',town:'문제를 맞혀 향산리에 건물을 지어요 · 5호선 향산역과 버스까지'},
+  {id:'hanja',name:'한자',sub:'8급~5급 · 500자',gl:'漢',bg:'#3d4fa8',serif:1,play:'향산리를 돌아다니며 한자 급수 문제를 풀어요',town:'한자 문제를 맞혀 향산리에 건물을 지어요 · 5호선 향산역과 버스까지'},
+  {id:'english',name:'영어',sub:'1~6학년 · 소리 듣기',gl:'Aa',bg:'#1f8f82',play:'세계 여러 나라 명소를 여행하며 영어 문제를 풀어요',town:'영어 문제를 맞혀 아홉 나라 명소를 지어요 · 세계 일주 열차와 버스까지'},
+  {id:'math',name:'수학',sub:'1~6학년 · 61가지',gl:'÷',bg:'#8a5cc2',play:'수학 놀이공원을 돌아다니며 문제를 풀어요',town:'수학 문제를 맞혀 향산리에 건물을 지어요 · 5호선 향산역과 버스까지'}];
+ const el=id=>document.getElementById(id);
+ let cur={s:'math',m:'town'};
+ try{const v=JSON.parse(localStorage.getItem('hs-hub')||'{}');if(SUB.some(x=>x.id===v.s))cur.s=v.s;if(v.m==='play'||v.m==='town')cur.m=v.m}catch(e){}
+ el('subs').innerHTML=SUB.map(x=>`<button class="sb" data-s="${x.id}" aria-pressed="false"><span class="gl${x.serif?' s':''}" style="background:${x.bg}">${x.gl}</span><span><strong>${x.name}</strong><small>${x.sub}</small></span></button>`).join('');
+ const paint=()=>{
+  document.querySelectorAll('.sb').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===cur.s)));
+  document.querySelectorAll('.md').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===cur.m)));
+  const S=SUB.find(x=>x.id===cur.s);el('mdp').textContent=S.play;el('mdt').textContent=S.town;
+  el('pick').textContent=`${S.name} · ${cur.m==='town'?'마을 짓기':'돌아다니며 풀기'} — 계절, ${cur.s==='hanja'?'급수':cur.s==='tax'?'난이도':'학년'}, 함께할 사람은 다음 화면에서 골라요.`;
+  try{localStorage.setItem('hs-hub',JSON.stringify(cur))}catch(e){}};
+ el('subs').addEventListener('click',e=>{const b=e.target.closest('.sb');if(b){cur.s=b.dataset.s;paint()}});
+ el('mds').addEventListener('click',e=>{const b=e.target.closest('.md');if(b){cur.m=b.dataset.m;paint()}});
+ el('go').addEventListener('click',()=>{location.href=`g-${cur.s}${cur.m==='town'?'-town':''}.html`});
+ window.__appBack=()=>{if(!el('rec').hidden){closeRec();return true}return false};
+ paint();
+ /* ---------- 내 기록 ---------- */
+ const GN={tax:'세금',hanja:'한자',english:'영어',math:'수학'},MN={play:'돌아다니며',town:'마을 짓기'};
+ const GIDS=['tax','tax-town','hanja','hanja-town','english','english-town','math','math-town'];
+ const gName=g=>`${GN[g.replace('-town','')]} · ${MN[g.endsWith('-town')?'town':'play']}`;
+ const E=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const loadRec=()=>{try{const L=JSON.parse(localStorage.getItem('hs-rec')||'[]');return Array.isArray(L)?L.filter(x=>x&&GIDS.includes(x.g)):[]}catch(e){return[]}};
+ const dt=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+ const mmss=s=>`${Math.floor(s/60)}분 ${s%60}초`;
+ const bestOf=L=>{const b={};for(const x of L)if(!b[x.g]||(x.sc|0)>(b[x.g].sc|0))b[x.g]=x;return b};
+ function renderRec(){const L=allRec(),B=bestOf(L);
+  el('bests').innerHTML=GIDS.map(g=>{const x=B[g];return x?`<div class="bc"><small>${E(gName(g))}</small><b>${E(x.sc|0)}점</b><small>${E(x.lv)} · ${E(dt(x.t))}</small></div>`:`<div class="bc none"><small>${E(gName(g))}</small><b>-</b><small>아직 없어요</small></div>`}).join('');
+  const R=L.slice(-40).reverse();
+  el('recent').innerHTML=R.length?R.map(x=>`<details><summary><span class="s">${E(x.sc|0)}점</span><span>${E(gName(x.g))} · ${E(x.lv)}${x.w?' · 🏁 버텼어요':''}</span><span class="d">${E(dt(x.t))} · ${E(mmss(x.sec|0))} · 맞힌 문제 ${E(x.ok|0)}/${E(x.n|0)}${x.nt?` · 지은 건물 ${E(x.nb|0)}/${E(x.nt)}`:''}${x.who==='duo'?' · 둘이 하기':x.who==='online'?' · 온라인':''}</span></summary>
+   <div class="wr">${x.wr&&x.wr.length?x.wr.map(w=>`<div>${E(w.q)}<span>정답: ${E(w.a)}</span></div>`).join(''):'틀린 문제가 없었어요.'}</div></details>`).join(''):'<p class="empty">아직 기록이 없어요. 게임을 한 판 끝내면 여기에 남아요.</p>';
+  el('recDel').textContent='기록 지우기';el('recDel').dataset.s='';}
+ const openRec=()=>{renderRec();el('rec').hidden=false;el('recX').focus();if(DB||(FBM&&GU))loadClass()};
+ const closeRec=()=>{el('rec').hidden=true;el('recB').focus()};
+ el('recB').addEventListener('click',openRec);el('recX').addEventListener('click',closeRec);
+ el('rec').addEventListener('click',e=>{if(e.target===el('rec'))closeRec()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('rec').hidden)closeRec()});
+ el('recDel').addEventListener('click',()=>{const b=el('recDel');if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='정말 지울까요? 한 번 더 누르세요';return}
+  try{localStorage.removeItem('hs-rec')}catch(e){}renderRec();el('recMsg').textContent='이 기기의 기록을 지웠어요.'});
+ el('recCopy').addEventListener('click',async()=>{const L=allRec();if(!L.length){el('recMsg').textContent='복사할 기록이 없어요.';return}
+  const rows=[['날짜','과목','놀이','학년·급수','점수','버틴 시간(초)','맞힌 문제','푼 문제','지은 건물','함께한 방법']].concat(L.map(x=>[new Date(x.t).toLocaleString('ko-KR'),GN[x.g.replace('-town','')],MN[x.g.endsWith('-town')?'town':'play'],x.lv,x.sc|0,x.sec|0,x.ok|0,x.n|0,x.nt?`${x.nb|0}/${x.nt}`:'',x.who==='duo'?'둘이':x.who==='online'?'온라인':'혼자']));
+  try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));el('recMsg').textContent='표로 복사했어요. 스프레드시트에 붙여 넣을 수 있어요.'}catch(e){el('recMsg').textContent='복사하지 못했어요. 이 화면에서는 복사가 막혀 있을 수 있어요.'}});
+ /* ---------- 우리 반 순위: claude.ai 링크(db) 또는 웹 주소(구글 로그인) ---------- */
+ let DB=null,UID=null,CDATA=[],RROWS=[],ctab='math-town',GU=null,FBM=false,CLOUD=[];
+ const HS=window.HSC;
+ try{const n=localStorage.getItem('hs-hub-nick');if(n)el('nick').value=n}catch(e){}
+ (async()=>{try{if(!window.claude||typeof window.claude.use!=='function')return;const db=await window.claude.use('db');if(!db)return;const u=await window.claude.use('user');if(!u)return;UID=await u.id();if(!UID)return;DB=db;el('cls').hidden=false;if(!el('rec').hidden)loadClass()}catch(e){}})();
+ const cmsg=t=>{el('cmsg').textContent=t};
+ const nowNick=()=>el('nick').value.trim().slice(0,10);
+ function renderClass(){
+  el('ctabs').innerHTML=GIDS.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===ctab}">${E(gName(g))}</button>`).join('');
+  const me=FBM?(GU&&GU.uid):UID;
+  const rows=FBM?RROWS:CDATA.filter(d=>d.b&&d.b[ctab]&&typeof d.b[ctab].sc==='number').map(d=>({id:d.id,nick:d.nick,sc:d.b[ctab].sc,lv:d.b[ctab].lv})).sort((a,b)=>b.sc-a.sc).slice(0,10);
+  el('crank').innerHTML=rows.length?rows.map((d,i)=>`<li class="${d.id===me?'me':''}"><i>${i+1}</i><span>${E(String(d.nick||'').slice(0,12))}${d.id===me?' (나)':''}<small>${E(d.lv||'')}</small></span><b>${E(d.sc|0)}점</b></li>`).join(''):'<li><i>-</i><span>아직 올라온 기록이 없어요</span><b></b></li>'}
+ el('ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ctab=b.dataset.g;FBM?loadClass():renderClass()}});
+ async function loadClass(){
+  if(FBM){if(!GU)return;cmsg('순위를 불러오는 중이에요...');let done=false;const tm=setTimeout(()=>{if(!done)cmsg('순위를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.')},10000);
+   try{const sn=await firebase.database().ref('hs/best/'+ctab).orderByChild('sc').limitToLast(10).get();done=true;clearTimeout(tm);const v=sn.val()||{};
+    RROWS=Object.entries(v).map(([id,d])=>({id,nick:d&&d.nick,sc:d&&typeof d.sc==='number'?d.sc:0,lv:d&&d.lv})).sort((a,b)=>b.sc-a.sc);cmsg(HS.getNick()?'':'별명을 저장하면 내 기록도 순위에 올라가요.');renderClass()}
+   catch(e){done=true;clearTimeout(tm);cmsg('순위를 불러오지 못했어요.')}return}
+  if(!DB)return;cmsg('순위를 불러오는 중이에요...');let done=false;const tm=setTimeout(()=>{if(!done)cmsg('순위를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.')},10000);
+  try{const snap=await DB.collection('best').get();done=true;clearTimeout(tm);CDATA=snap.docs.map(d=>Object.assign({id:d.id},d.data()));cmsg('');renderClass()}catch(e){done=true;clearTimeout(tm);cmsg('순위를 불러오지 못했어요.')}}
+ el('upB').addEventListener('click',async()=>{const nick=nowNick();if(!nick){cmsg('별명을 먼저 적어 주세요.');el('nick').focus();return}
+  try{localStorage.setItem('hs-hub-nick',nick)}catch(e){}
+  if(FBM){if(!GU)return;el('upB').disabled=true;cmsg('저장하는 중이에요...');
+   try{await firebase.database().ref('hs/user/'+GU.uid).update({nick,t:Date.now()});const B=bestOf(allRec());for(const g in B)await HS.pushRec(B[g]);await loadClass();cmsg('별명을 저장했어요. 과목마다 가장 높은 점수가 순위에 들어가요.');paintG()}
+   catch(e){cmsg('저장하지 못했어요. 잠시 뒤 다시 해 볼까요?')}el('upB').disabled=false;return}
+  if(!DB)return;
+  const B=bestOf(loadRec()),mine={};for(const g in B)mine[g]={sc:B[g].sc|0,lv:String(B[g].lv||'').slice(0,20),t:B[g].t};
+  if(!Object.keys(mine).length){cmsg('아직 올릴 기록이 없어요. 먼저 한 판 해 보세요.');return}
+  el('upB').disabled=true;cmsg('올리는 중이에요...');
+  try{const ref=DB.doc('best/'+UID);let old={};try{const s0=await ref.get();if(s0.exists){const d0=s0.data();old=d0&&d0.b||{}}}catch(e){}
+   const b=Object.assign({},old);for(const g in mine)if(!b[g]||(b[g].sc|0)<mine[g].sc)b[g]=mine[g];
+   await ref.set({nick,at:Date.now(),b});await loadClass();cmsg('올렸어요! 과목마다 가장 높은 점수가 순위에 들어가요.')}
+  catch(e){cmsg('올리지 못했어요. 이 링크에 기록을 남길 권한이 없을 수 있어요.')}
+  el('upB').disabled=false});
+ /* ---------- 구글 로그인 (웹 주소로 열었을 때) ---------- */
+ const allRec=()=>{const m=new Map();for(const x of[...CLOUD,...loadRec()])if(x&&GIDS.includes(x.g))m.set(Math.floor(+x.t),x);return[...m.values()].sort((a,b)=>a.t-b.t)};
+ const GT0='구글로 로그인하면 내 기록이 어느 기기에서나 보이고, 별명으로 우리 반 순위에 올라가요.';
+ function paintG(){if(!FBM)return;const gin=el('gin'),gout=el('gout');
+  if(!HS.canGoogle()){gin.hidden=true;gout.hidden=true;el('gtxt').textContent='구글 로그인은 크롬 같은 브라우저에서 웹 주소로 열었을 때 쓸 수 있어요. 이 앱에서는 이 기기에 기록이 남아요.';return}
+  gin.hidden=!!GU;gout.hidden=!GU;const nk=HS.getNick();
+  el('gtxt').textContent=GU?`${GU.displayName||'구글 계정'}님, 로그인했어요. ${nk?`별명 ${nk}(으)로 기록이 올라가요.`:'내 기록에서 별명을 정하면 순위에도 올라가요.'}`:GT0;
+  el('cloudMsg').hidden=false;el('cloudMsg').textContent=GU?'구글 계정에 저장된 기록도 함께 보여요.':'구글로 로그인하면 다른 기기에서 한 기록과 우리 반 순위도 볼 수 있어요.';
+  el('cls').hidden=!GU;el('upB').textContent='별명 저장';}
+ async function afterLogin(){HS.ls('hs-g-on','1');const db=firebase.database();
+  try{const ur=db.ref('hs/user/'+GU.uid),cur=(await ur.get()).val()||{};let nk=HS.getNick();if(!nk&&cur.nick){nk=String(cur.nick).slice(0,10);HS.ls('hs-hub-nick',nk);el('nick').value=nk;paintG()}const up={name:String(GU.displayName||'').slice(0,40),t:Date.now()};if(nk)up.nick=nk;await ur.update(up)}catch(e){}
+  try{await HS.syncLocal(loadRec())}catch(e){}
+  try{const sn=await db.ref('hs/rec/'+GU.uid).orderByKey().limitToLast(150).get();CLOUD=Object.values(sn.val()||{})}catch(e){}
+  try{await db.ref('hs/teacher').get();el('tchB').hidden=false}catch(e){el('tchB').hidden=true}
+  if(!el('rec').hidden){renderRec();loadClass()}}
+ (async()=>{if(!HS||!HS.can())return;FBM=true;el('gbar').hidden=false;el('gtxt').textContent=GT0;paintG();if(!HS.canGoogle())return;
+  try{const a=await HS.lib();a.onAuthStateChanged(u=>{GU=u&&!u.isAnonymous?u:null;if(!GU){HS.ls('hs-g-on',null);CLOUD=[];el('tchB').hidden=true;el('tch').hidden=true}paintG();if(GU)afterLogin();else if(!el('rec').hidden)renderRec()})}
+  catch(e){el('gtxt').textContent='지금은 로그인 서비스에 연결하지 못했어요. 기록은 이 기기에 저장돼요.';el('gin').hidden=true}})();
+ el('gin').addEventListener('click',async()=>{try{const a=await HS.lib();await a.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+  catch(e){el('gtxt').textContent=e&&e.code==='auth/popup-blocked'?'로그인 창이 막혔어요. 브라우저에서 팝업을 허용한 뒤 다시 눌러 주세요.':e&&e.code==='auth/unauthorized-domain'?'이 주소에서는 아직 구글 로그인을 쓸 수 없어요.':'로그인하지 못했어요. 다시 눌러 볼까요?'}});
+ el('gout').addEventListener('click',async()=>{try{await(await HS.lib()).signOut()}catch(e){}});
+ /* ---------- 선생님 보기 ---------- */
+ let TDATA=null;
+ el('tchB').addEventListener('click',async()=>{const sec=el('tch');if(!sec.hidden){sec.hidden=true;return}sec.hidden=false;el('tmsg').textContent='학생 기록을 불러오는 중이에요...';
+  try{const db=firebase.database();const[us,rs]=await Promise.all([db.ref('hs/user').get(),db.ref('hs/rec').get()]);const U=us.val()||{},R=rs.val()||{};
+   TDATA=Object.keys(Object.assign({},U,R)).map(id=>{const L=Object.values(R[id]||{}).filter(x=>x&&GIDS.includes(x.g)).sort((a,b)=>b.t-a.t);return{id,nick:U[id]&&U[id].nick||'',name:U[id]&&U[id].name||'',L}}).filter(s=>s.L.length).sort((a,b)=>(b.L[0]?b.L[0].t:0)-(a.L[0]?a.L[0].t:0));
+   el('tlist').innerHTML=TDATA.length?TDATA.map(s=>{const B=bestOf(s.L);return`<details><summary>${E(s.nick||'(별명 없음)')} · ${E(s.name)}<small>${s.L.length}판 · 마지막 ${s.L[0]?E(dt(s.L[0].t)):'-'}</small></summary><div class="tb">${GIDS.filter(g=>B[g]).map(g=>`${E(gName(g))} <b>${E(B[g].sc|0)}점</b> (${E(B[g].lv)})`).join('<br>')||'아직 기록이 없어요.'}${s.L.length?`<br><br>${s.L.slice(0,5).map(x=>`${E(dt(x.t))} ${E(gName(x.g))} ${E(x.sc|0)}점 · 맞힌 문제 ${E(x.ok|0)}/${E(x.n|0)}`).join('<br>')}`:''}</div></details>`}).join(''):'<p class="empty">아직 로그인해서 게임을 한 학생이 없어요.</p>';
+   el('tmsg').textContent=`학생 ${TDATA.length}명`}
+  catch(e){el('tmsg').textContent='학생 기록을 불러오지 못했어요.'}});
+ el('tcopy').addEventListener('click',async()=>{if(!TDATA||!TDATA.length){el('tmsg').textContent='복사할 기록이 없어요.';return}
+  const rows=[['별명','구글 이름','날짜','과목','놀이','학년·급수','점수','버틴 시간(초)','맞힌 문제','푼 문제','지은 건물']];
+  for(const s of TDATA)for(const x of s.L)rows.push([s.nick,s.name,new Date(x.t).toLocaleString('ko-KR'),GN[x.g.replace('-town','')],MN[x.g.endsWith('-town')?'town':'play'],x.lv,x.sc|0,x.sec|0,x.ok|0,x.n|0,x.nt?`${x.nb|0}/${x.nt}`:'']);
+  try{await navigator.clipboard.writeText(rows.map(r=>r.map(v=>String(v==null?'':v).replace(/[\t\n]/g,' ')).join('\t')).join('\n'));el('tmsg').textContent='전체 기록을 표로 복사했어요.'}catch(e){el('tmsg').textContent='복사하지 못했어요.'}});
+}
+</script>
+<script>window.BGM_THEME="town";
+/* ---------- 배경음악 (켜기/끄기) ---------- */
+(()=>{
+const TH={
+ tax:{bpm:116,root:60,sc:[0,2,4,5,7,9,11],prog:[0,4,5,3,0,4,3,4],lead:'square',bass:'triangle',beat:'pop',swing:0},
+ hanja:{bpm:92,root:62,sc:[0,2,4,7,9],prog:[0,3,4,0,3,4,2,0],lead:'triangle',bass:'sine',beat:'soft',swing:.12,penta:1},
+ english:{bpm:124,root:67,sc:[0,2,4,5,7,9,11],prog:[0,5,3,4,0,5,3,4],lead:'square',bass:'triangle',beat:'pop',swing:.08},
+ park:{bpm:132,root:65,sc:[0,2,4,5,7,9,11],prog:[0,0,4,4,3,3,4,0],lead:'sawtooth',bass:'triangle',beat:'waltz',swing:0,waltz:1},
+ town:{bpm:108,root:58,sc:[0,2,4,5,7,9,11],prog:[0,3,4,3,0,5,3,4],lead:'square',bass:'square',beat:'pop',swing:.05}};
+const T=TH[window.BGM_THEME]||TH.tax,KEY='hs-bgm';
+let on=true;try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+let ctx=null,master=null,timer=0,step=0,next=0,noise=null,started=false;
+const BAR=T.waltz?12:16,SPB=60/T.bpm/4;
+let sd=7;const rand=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const deg=(d)=>{const n=T.sc.length,o=Math.floor(d/n),i=((d%n)+n)%n;return T.sc[i]+12*o};
+// 16마디 가락을 한 번 만들어 둠
+const MEL=[];for(let bar=0;bar<16;bar++){const ch=T.prog[bar%T.prog.length],tones=T.penta?[0,1,2,3,4].map(i=>ch+i):[ch,ch+2,ch+4,ch+7];let last=ch+7;const row=[];for(let s=0;s<BAR;s++){let n=null;const strong=s%4===0;if(strong||rand()<(T.waltz?.45:.38)){const pool=strong?[ch+7,ch+9,ch+11,ch+14]:tones.map(x=>x+7);let c=pool[Math.floor(rand()*pool.length)];if(Math.abs(c-last)>4)c=last+(c>last?2:-2);n=c;last=c}if(bar%4===3&&s>=BAR-4)n=s===BAR-4?ch+7:null;row.push(n)}MEL.push(row)}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,m,dur,type,vol,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=mtof(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dur+.03)}
+function drum(t,k){if(k==='kick'){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(master);o.start(t);o.stop(t+.2);return}
+ if(!noise){noise=ctx.createBuffer(1,ctx.sampleRate*.3,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type=k==='hat'?'highpass':'bandpass';f.frequency.value=k==='hat'?7000:1800;g.gain.setValueAtTime(k==='hat'?.12:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+(k==='hat'?.04:.12));s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.15)}
+function play(i,t){const bar=Math.floor(i/BAR)%16,s=i%BAR,ch=T.prog[bar%T.prog.length],R=T.root;
+ const n=MEL[bar][s];if(n!=null){let m=R+deg(n);while(m>84)m-=12;while(m<62)m+=12;tone(t,m,SPB*(T.waltz?2.2:1.8),T.lead,T.lead==='sawtooth'?.045:.06)}
+ if(T.waltz){if(s===0)tone(t,R-12+deg(ch),SPB*3.5,T.bass,.22);if(s===4||s===8){tone(t,R+deg(ch+2),SPB*2,'triangle',.06);tone(t,R+deg(ch+4),SPB*2,'triangle',.06)}}
+ else{if(s%4===0)tone(t,R-12+deg(ch)+(s===8?(T.sc.length===5?12:7):0),SPB*2.6,T.bass,.2);if(s===0||s===8){tone(t,R+deg(ch+2),SPB*7,'sine',.035);tone(t,R+deg(ch+4),SPB*7,'sine',.03)}}
+ if(T.beat==='soft'){if(s===0)drum(t,'kick');if(s%4===2)drum(t,'hat')}
+ else if(T.beat==='waltz'){if(s===0)drum(t,'kick');if(s===4||s===8)drum(t,'hat')}
+ else{if(s===0||s===8||(s===10&&bar%2))drum(t,'kick');if(s===4||s===12)drum(t,'snare');if(s%2===0)drum(t,'hat')}}
+function tick(){if(!ctx)return;const duck=document.querySelector('#modal.on')?.4:1;master.gain.setTargetAtTime(.5*duck,ctx.currentTime,.25);
+ while(next<ctx.currentTime+.15){const sw=(step%2)?T.swing*SPB:0;play(step,next+sw);step++;next+=SPB}}
+function start(){if(!on)return;try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();if(!timer){next=ctx.currentTime+.08;timer=setInterval(tick,40)}started=true}catch(e){}}
+function stop(){clearInterval(timer);timer=0;if(ctx&&master){master.gain.setTargetAtTime(0,ctx.currentTime,.05);setTimeout(()=>{if(!on&&ctx)ctx.suspend()},200)}}
+const b=document.createElement('button');b.id='bgmB';b.type='button';
+const st=document.createElement('style');st.textContent=`#bgmB{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;width:44px;height:44px;border-radius:50%;border:2.5px solid #1d3a43;background:#fff;box-shadow:0 3px 0 #1d3a43;font:20px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}#bgmB.off{background:#e9e6df;opacity:.85}#start{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}#bgmB.off::after{content:"";position:absolute;width:30px;height:3px;background:#e0533d;transform:rotate(-45deg);border-radius:2px}`;
+document.head.appendChild(st);
+const paint=()=>{b.textContent='🎵';b.classList.toggle('off',!on);b.title=on?'배경음악 끄기':'배경음악 켜기';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on))};
+const toggle=()=>{on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(_){}paint();if(on)start();else stop()};
+b.addEventListener('click',e=>{e.stopPropagation();toggle()});
+// 멈춤 창에도 배경음악 단추
+const mo=document.getElementById('modal');
+if(mo&&window.MutationObserver)new MutationObserver(()=>{const m=mo.querySelector('[data-act="mute"]');if(!m||mo.querySelector('#bgmM'))return;const x=document.createElement('button');x.id='bgmM';x.type='button';x.className=m.className;const lb=()=>{x.textContent=on?'배경음악 끄기':'배경음악 켜기'};lb();x.addEventListener('click',e=>{e.stopPropagation();toggle();lb()});m.after(x)}).observe(mo,{childList:true,subtree:true});
+b.addEventListener('pointerdown',e=>e.stopPropagation());
+document.body.appendChild(b);paint();
+const first=()=>{if(on&&!started)start()};addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+window.__bgm={on:()=>on,playing:()=>!!timer,ctx:()=>ctx};
+})();
+</script>
+</body>
+</html>
