@@ -224,11 +224,16 @@ window.HSC=window.HSC||(()=>{const CFG={"apiKey": "AIzaSyCH9AHWv1iLa3WnsrO4t00pS
   document.querySelectorAll('.md').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===cur.m)));
   const S=SUB.find(x=>x.id===cur.s);el('mdp').textContent=S.play;el('mdt').textContent=S.town;
   el('pick').textContent=`${S.name} · ${cur.m==='town'?'마을 짓기':'돌아다니며 풀기'} — 계절, ${cur.s==='hanja'?'급수':cur.s==='tax'?'난이도':'학년'}, 함께할 사람은 다음 화면에서 골라요.`;
-  try{localStorage.setItem('hs-hub',JSON.stringify(cur))}catch(e){}};
+  try{localStorage.setItem('hs-hub',JSON.stringify(cur))}catch(e){};if(typeof refit==='function')refit()};
  el('subs').addEventListener('click',e=>{const b=e.target.closest('.sb');if(b){cur.s=b.dataset.s;paint()}});
  el('mds').addEventListener('click',e=>{const b=e.target.closest('.md');if(b){cur.m=b.dataset.m;paint()}});
  el('go').addEventListener('click',()=>{location.href=`g-${cur.s}${cur.m==='town'?'-town':''}.html`});
  window.__appBack=()=>{if(!el('rec').hidden){closeRec();return true}return false};
+ /* 컴퓨터·태블릿에서는 첫 화면이 스크롤 없이 한눈에 보이게 */
+ const fit=()=>{const m=document.querySelector('main'),p=document.querySelector('.panel');m.style.zoom='';m.style.paddingBottom='';if(innerWidth<600)return;
+  const need=p.getBoundingClientRect().bottom+scrollY+16;if(need<=innerHeight)return;m.style.paddingBottom='10px';m.style.zoom=Math.max(.6,(innerHeight-6)/need).toFixed(3)};
+ let fitT=0;const refit=()=>{clearTimeout(fitT);fitT=setTimeout(fit,60)};
+ addEventListener('resize',refit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
  paint();
  /* ---------- 내 기록 ---------- */
  const GN={tax:'세금',hanja:'한자',english:'영어',math:'수학'},MN={play:'돌아다니며',town:'마을 짓기'};
@@ -297,7 +302,7 @@ window.HSC=window.HSC||(()=>{const CFG={"apiKey": "AIzaSyCH9AHWv1iLa3WnsrO4t00pS
   gin.hidden=!!GU;gout.hidden=!GU;const nk=HS.getNick();
   el('gtxt').textContent=GU?`${GU.displayName||'구글 계정'}님, 로그인했어요. ${nk?`별명 ${nk}(으)로 기록이 올라가요.`:'내 기록에서 별명을 정하면 순위에도 올라가요.'}`:GT0;
   el('cloudMsg').hidden=false;el('cloudMsg').textContent=GU?'구글 계정에 저장된 기록도 함께 보여요.':'구글로 로그인하면 다른 기기에서 한 기록과 우리 반 순위도 볼 수 있어요.';
-  el('cls').hidden=!GU;el('upB').textContent='별명 저장';}
+  el('cls').hidden=!GU;el('upB').textContent='별명 저장';refit()}
  async function afterLogin(){HS.ls('hs-g-on','1');const db=firebase.database();
   try{const ur=db.ref('hs/user/'+GU.uid),cur=(await ur.get()).val()||{};let nk=HS.getNick();if(!nk&&cur.nick){nk=String(cur.nick).slice(0,10);HS.ls('hs-hub-nick',nk);el('nick').value=nk;paintG()}const up={name:String(GU.displayName||'').slice(0,40),t:Date.now()};if(nk)up.nick=nk;await ur.update(up)}catch(e){}
   try{await HS.syncLocal(loadRec())}catch(e){}
