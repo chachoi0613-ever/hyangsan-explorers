@@ -680,10 +680,11 @@ function setSeason(s){
 }
 
 /* ---------- 향산초 학교 안 (2027학년도 교실 배치, 4층, C동·B동·상상동·A동) ----------
-   왼쪽부터 C동, B동, 상상동, A동. C동은 1층으로만 이어져요. 계단과 체육관의 정확한 자리는 짐작이에요. */
+   왼쪽부터 C동, B동, 상상동, A동. 모든 층에서 동끼리 복도로 이어져요. 계단과 체육관의 정확한 자리는 짐작이에요. */
 const CW=236,SW=160,GAP=130,X0=70,WT=7,DW=34;             // 교실 한 칸 너비, 계단, C동과 B동 사이, 벽 두께, 문 너비의 절반
 const D1=290,D2=470,GH=290;                                 // 복도 시작, 복도 끝, 체육관 깊이
 const FY=[2170,1590,730,150];                               // 1~4층 위쪽 벽 y
+const ARR=392;                                                // 계단을 타면 나오는 자리: 복도 가운데쯤이라 다음 계단까지 조금 걸어야 해요
 const NF=4,GF=2;                                            // 층 수, 체육관이 있는 층(3층)
 const FL=y=>y>FY[0]-60?0:y>FY[1]-60?1:y>FY[2]-60?2:3;
 const TALL=[],BLOCKS=[],WADERS=[],ROOMS=[],PORTAL=[],HIDE=[];
@@ -692,7 +693,6 @@ const addBlock=(x0,y0,x1,y1)=>BLOCKS.push({x0,y0,x1,y1});
 const XC=X0+SW,XC1=XC+CW*5,XCE=XC1+SW,XB0=XCE+GAP,XB=XB0+SW,XB1=XB+CW*6,XM=XB1+SW,XM1=XM+CW*4,XA=XM1+SW,XA1=XA+CW*5,X1=XA1+SW;
 const WW=X1+90,WH=FY[0]+D2+190;
 const DONG=[['C동',X0,XCE],['B동',XB0,XM-SW/2],['상상동',XM-SW/2,XA-SW/2],['A동',XA-SW/2,X1]];
-const inC=x=>x<XCE+GAP/2;
 const GYM_X=XM,GYM_W=CW*4;
 /* 방 목록: [이름, 종류, 칸 수, 옆방으로 난 문] */
 const cls=(g,L,o)=>L.map((n,i)=>[`${g}학년 ${n}반`,'class',1,o&&i%2===0&&i<L.length-1?1:0]);
@@ -749,7 +749,7 @@ function furnish(r){
 const hideIn=(r,left)=>HIDE.push([left?r.x+46:r.x+r.w-46,r.y+46,r.i]);
 function room(n,k,x,y,w,f,o){const r=Object.assign({i:ROOMS.length,n,k,x,y,w,h:D1,bot:false,f,open:false,doors:[],dk:0},o);ROOMS.push(r);return r}
 function stairs(x,f){const Y=FY[f],r=room('','stair',x,Y,SW,f,{open:true}),up=[x+12,x+74],dn=[x+86,x+148];addBlock(x+77,Y+6,x+83,Y+186);
- for(const[q,df]of[[up,1],[dn,-1]]){const tf=f+df;if(tf>=0&&tf<NF)PORTAL.push({x0:q[0],x1:q[1],y0:Y+8,y1:Y+150,f,tf,up:df>0,to:[df>0?x+117:x+43,FY[tf]+212],at:[(q[0]+q[1])/2,Y+132]});else furn('closet',q[0]-6,Y+186,q[1]-q[0]+12,180,WH1)}
+ for(const[q,df]of[[up,1],[dn,-1]]){const tf=f+df;if(tf>=0&&tf<NF)PORTAL.push({x0:q[0],x1:q[1],y0:Y+8,y1:Y+150,f,tf,up:df>0,to:[df>0?x+43:x+117,FY[tf]+ARR],at:[(q[0]+q[1])/2,Y+132]});else furn('closet',q[0]-6,Y+186,q[1]-q[0]+12,180,WH1)}
  return r}
 for(let f=0;f<NF;f++){const Y=FY[f];
  const wing=(L,x0,side)=>{let x=x0;L.forEach(([n,k,c,nd],i)=>{const w=c*CW,open=k==='lobby',r=room(n,k,x,Y,w,f,{open});
@@ -764,10 +764,10 @@ for(let f=0;f<NF;f++){const Y=FY[f];
  for(const x of[X0,XC1,XB0,XB1,XM1,XA1]){stairs(x,f);if(x!==X0&&x!==XB0)wallV(x,Y,Y+D1,WH1);if(x!==XC1&&x!==XA1)wallV(x+SW,Y,Y+D1,WH1)}
  wing(PLAN[f].C,XC);wing(PLAN[f].B,XB);wing(PLAN[f].M,XM);wing(PLAN[f].A,XA);
  // 바깥벽
- const seg=f===0?[[X0,X1]]:[[X0,XCE],[XB0,X1]];
- for(const[a,b]of seg){wallH(a,b,Y,WH0,[],{f,face:'out'});wallV(a,Y,Y+D2,WH1);wallV(b,Y,Y+D2,WH1);
-  if(f===GF&&b===X1){wallH(a,GYM_X,Y+D2,14,[],{f,face:'low'});wallH(GYM_X+GYM_W,b,Y+D2,14,[],{f,face:'low'})}else wallH(a,b,Y+D2,14,[],{f,face:'low'})}
- if(f===0){wallV(XCE,Y,Y+D1,WH1);wallV(XB0,Y,Y+D1,WH1);wallH(XCE,XB0,Y+D1,WH1,[],{f,face:'link'});addBlock(XCE,Y,XB0,Y+D1)}
+ {const a=X0,b=X1;wallH(a,b,Y,WH0,[],{f,face:'out'});wallV(a,Y,Y+D2,WH1);wallV(b,Y,Y+D2,WH1);
+  if(f===GF){wallH(a,GYM_X,Y+D2,14,[],{f,face:'low'});wallH(GYM_X+GYM_W,b,Y+D2,14,[],{f,face:'low'})}else wallH(a,b,Y+D2,14,[],{f,face:'low'})}
+ // C동과 B동을 잇는 복도 (층마다)
+ wallV(XCE,Y,Y+D1,WH1);wallV(XB0,Y,Y+D1,WH1);wallH(XCE,XB0,Y+D1,WH1,[],{f,face:'link'});addBlock(XCE,Y,XB0,Y+D1);
  if(f===GF){const r=room('체육관','jail',GYM_X,Y+D2,GYM_W,f,{bot:true,h:GH});wallH(r.x,r.x+r.w,r.y,WH1,[],{room:r.i,f,face:'in'});wallV(r.x,r.y,r.y+GH,WH1);wallV(r.x+r.w,r.y,r.y+GH,WH1);wallH(r.x,r.x+r.w,r.y+GH,14,[],{f,face:'low'});furnish(r)}}
 gridBlocks();
 const GYM=ROOMS.find(r=>r.k==='jail'),LOB=ROOMS.find(r=>r.k==='lobby');
@@ -775,15 +775,15 @@ const GYM=ROOMS.find(r=>r.k==='jail'),LOB=ROOMS.find(r=>r.k==='lobby');
 const RF=[0,1,2,3].map(f=>ROOMS.filter(r=>r.f===f&&!r.bot));
 function roomAt(x,y){const f=FL(y),dy=y-FY[f];if(dy<0||x<X0||x>X1)return-9;const mid=x>XCE&&x<XB0;
  if(dy>D2)return f===GF&&x>=GYM.x&&x<=GYM.x+GYM.w&&dy<D2+GH?GYM.i:-9;
- if(mid)return f===0&&dy>=D1?-1:-9;
- if(dy>=D1)return-1-f-(f&&inC(x)?10:0);for(const r of RF[f])if(x>=r.x&&x<r.x+r.w)return r.open?-1-f-(f&&inC(x)?10:0):r.k==='shut'?-9:r.i;return-9}
+ if(dy>=D1)return-1-f;if(mid)return-9;
+ for(const r of RF[f])if(x>=r.x&&x<r.x+r.w)return r.open?-1-f:r.k==='shut'?-9:r.i;return-9}
 const isHall=i=>i<0&&i!==-9;
 const dongAt=x=>(DONG.find(d=>x>=d[1]&&x<d[2])||DONG[x<XB0?0:3])[0];
 const placeName=(x,y)=>{const i=roomAt(x,y),f=FL(y),d=y-FY[f]<D1;return`${f+1}층 ${i>=0?ROOMS[i].n:d&&f===0&&x>LOB.x&&x<LOB.x+LOB.w?'중앙 현관':x>XCE&&x<XB0?'이음 복도':dongAt(x)+(d?' 계단':' 복도')}`};
 /* 두 자리가 서로 보이는지: 같은 방이거나 아주 가까울 때 */
-const canSee=(ax,ay,bx,by)=>FL(ay)===FL(by)&&(roomAt(ax,ay)===roomAt(bx,by)||(inC(ax)===inC(bx)&&Math.hypot(ax-bx,ay-by)<104));
-/* 걸어서 가야 하는 거리 어림: 층이 다르거나, 위층에서 C동과 나머지 사이면 멀어요 */
-const gd=(ax,ay,bx,by)=>{const fa=FL(ay),fb=FL(by),sp=(fa||fb)&&inC(ax)!==inC(bx);return fa===fb&&!sp?Math.hypot(ax-bx,ay-by):900+Math.abs(ax-bx)*.5+(sp?(fa+fb)*300:Math.abs(fa-fb)*300)};
+const canSee=(ax,ay,bx,by)=>FL(ay)===FL(by)&&(roomAt(ax,ay)===roomAt(bx,by)||Math.hypot(ax-bx,ay-by)<104);
+/* 걸어서 가야 하는 거리 어림: 층이 다르면 멀어요 */
+const gd=(ax,ay,bx,by)=>{const fa=FL(ay),fb=FL(by);return fa===fb?Math.hypot(ax-bx,ay-by):900+Math.abs(ax-bx)*.5+Math.abs(fa-fb)*300};
 const START={x:LOB.x+LOB.w/2,y:LOB.y+300};
 
 /* ---------- 경찰과 도둑: 규칙 ---------- */
@@ -860,9 +860,8 @@ const SPOTS=[],BUSH=HIDE.map(([x,y,rm],i)=>({x,y,r:42,v:i%3,rm}));
 const bushAt=(x,y)=>BUSH.find(b=>((x-b.x)/b.r)**2+((y-b.y)/(b.r*.78))**2<1);
 /* 순찰 선생님: 복도를 천천히 오가요. 시각으로만 자리를 정해서 모든 기기에서 같아요 */
 const TV=62,TR=92;
-/* 위층 선생님은 C동으로 건너가지 못하니 B동부터, 1층 선생님은 전체를 걸어요. 놀이 구역 안에서만 다녀요 */
-const TSP=[[X0+75,X1-75],[XB0+75,X1-75],[XB0+75,X1-75],[XB0+75,X1-75]];
-const teacher=(f,d)=>{const a=Math.max(TSP[f][0],G.zone.x0+70),TL=Math.min(TSP[f][1],G.zone.x1-70)-a,u=((d/10*TV+f*TL*.63+TL*.2)%(TL*2)+TL*2)%(TL*2),r=u<TL;return{x:a+(r?u:TL*2-u),y:FY[f]+380,dir:r?1:-1}};
+/* 층마다 한 분씩 놀이 구역 안의 복도를 끝에서 끝까지 걸어요 */
+const teacher=(f,d)=>{const a=Math.max(X0+75,G.zone.x0+70),TL=Math.min(X1-75,G.zone.x1-70)-a,u=((d/10*TV+f*TL*.63+TL*.2)%(TL*2)+TL*2)%(TL*2),r=u<TL;return{x:a+(r?u:TL*2-u),y:FY[f]+380,dir:r?1:-1}};
 const dnowF=()=>(tclock()-G.t0)/100;
 
 /* ---------- 참가자 ---------- */
@@ -1050,7 +1049,7 @@ function tick(dt){
  G.floorT=Math.max(0,(G.floorT||0)-dt);
  for(const e of G.ents.values()){
   if(e.own){if(e.bot)botThink(e,dt,D);else if(e===G.me)readInput(e);step(e,dt,D)}
-  else{const age=Math.min(.65,(performance.now()-e.tT)/1000),tx=e.tx+e.tvx*age,ty=e.ty+e.tvy*age,dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy);if(d>340){e.x=tx;e.y=ty}else{const k=Math.min(1,dt*13);e.x+=dx*k;e.y+=dy*k}e.vx=e.tvx;e.vy=e.tvy;e.mv=Math.hypot(e.tvx,e.tvy)>18;e.cry=Math.max(0,e.cry-dt)}}
+  else{const age=Math.min(.65,(performance.now()-e.tT)/1000),tx=e.tx+e.tvx*age,ty=e.ty+e.tvy*age,dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy);if(d>340||FL(ty)!==FL(e.y)){e.x=tx;e.y=ty}else{const k=Math.min(1,dt*13);e.x+=dx*k;e.y+=dy*k}e.vx=e.tvx;e.vy=e.tvy;e.mv=Math.hypot(e.tvx,e.tvy)>18;e.cry=Math.max(0,e.cry-dt)}}
  for(const e of G.ents.values())watch(e,D);
  count();
  for(let i=G.fx.length-1;i>=0;i--)if((G.fx[i].t+=dt)>G.fx[i].life)G.fx.splice(i,1);
@@ -1086,8 +1085,8 @@ function seenAlpha(e,D){
  return Math.hypot(v.x-e.x,v.y-e.y)>80&&bushAt(e.x,e.y)?0:1}
 
 /* 체육관 앞 종으로 가려면 어느 계단을 타야 하는지 */
-function toBell(e){const f=FL(e.y),c=inC(e.x)&&f>0,z=p=>p.at[0]>G.zone.x0&&p.at[0]<G.zone.x1;if(!c&&f===GF)return{x:BELL.x,y:BELL.y,t:`구출 ${G.nJ}명`};
- const up=!c&&f<GF,q=PORTAL.filter(p=>p.f===f&&p.up===up&&z(p)&&(f===0?!inC(p.at[0]):inC(p.at[0])===inC(e.x))).sort((a,b)=>Math.abs(a.at[0]-e.x)-Math.abs(b.at[0]-e.x))[0];return q?{x:q.at[0],y:q.at[1],t:c?'1층으로 내려가요':`계단으로 ${GF+1}층`}:null}
+function toBell(e){const f=FL(e.y),z=p=>p.at[0]>G.zone.x0&&p.at[0]<G.zone.x1;if(f===GF)return{x:BELL.x,y:BELL.y,t:`구출 ${G.nJ}명`};
+ const q=PORTAL.filter(p=>p.f===f&&p.up===(f<GF)&&z(p)).sort((a,b)=>Math.abs(a.at[0]-e.x)-Math.abs(b.at[0]-e.x))[0];return q?{x:q.at[0],y:q.at[1],t:`계단으로 ${GF+1}층`}:null}
 
 function bubble(c,x,y,s,col,sc=1){c.save();c.translate(x,y);c.scale(sc,sc);c.font='900 16px "Noto Sans KR",sans-serif';const w=Math.max(48,c.measureText(s).width+24);c.fillStyle='#fff';c.strokeStyle='#1d3a43';c.lineWidth=2.5;c.beginPath();c.roundRect(-w/2,-16,w,30,12);c.fill();c.stroke();c.beginPath();c.moveTo(-6,13);c.lineTo(0,24);c.lineTo(6,13);c.fill();c.beginPath();c.moveTo(-6,14);c.lineTo(0,24);c.lineTo(6,14);c.stroke();txt(c,s,0,-1,'900 16px "Noto Sans KR",sans-serif',col);c.restore()}
 
@@ -1116,15 +1115,16 @@ function drawLand(c,t,x0,x1,y0,y1){
  c.fillStyle=SEA.grass;c.fillRect(x0,y0,x1-x0,y1-y0);
  c.fillStyle=SEA.tuft;for(let gx=Math.floor(x0/110);gx<=x1/110;gx++)for(let gy=Math.floor(y0/110);gy<=y1/110;gy++){const a=hash(gx,gy);if(a<.45){const x=gx*110+a*150,y=gy*110+hash(gy,gx)*90;c.fillRect(x,y,2,7);c.fillRect(x+4,y-2,2,9);c.fillRect(x+8,y+1,2,6)}}
  for(let f=0;f<NF;f++){const Y=FY[f];if(Y-150>y1||Y+D2+GH+40<y0)continue;
-  for(const[a,b]of f?[[X0,XCE],[XB0,X1]]:[[X0,X1]]){c.fillStyle='rgba(20,40,40,.2)';c.fillRect(a-6,Y-20,b-a+24,D2+42);c.fillStyle=FP.hall;c.fillRect(a,Y,b-a,D2);
+  {const a=X0,b=X1;c.fillStyle='rgba(20,40,40,.2)';c.fillRect(a-6,Y-20,b-a+24,D2+42);c.fillStyle=FP.hall;c.fillRect(a,Y,b-a,D2);
    const cy=Y+380;c.strokeStyle='rgba(240,180,40,.75)';c.lineWidth=5;c.setLineDash([26,20]);ln(c,a+20,cy,b-20,cy);c.setLineDash([]);c.fillStyle='rgba(79,120,130,.26)';for(let x=a+230;x<b-100;x+=420){tri(c,x,cy+28,x,cy+52,x+24,cy+40);tri(c,x+190,cy-28,x+190,cy-52,x+166,cy-40)}}
   if(f===GF){c.fillStyle='rgba(20,40,40,.2)';c.fillRect(GYM.x-6,GYM.y+20,GYM.w+24,GH+4)}
-  if(f===0){c.fillStyle='#cfe3ea';c.fillRect(XCE,Y,XB0-XCE,D1);for(let i=0;i<2;i++)win(c,XCE+14+i*56,Y+D1-WH1-92,46,60,['#9ed4ee','#d9f1e4'])
+  c.fillStyle='#cfe3ea';c.fillRect(XCE,Y,XB0-XCE,D1);for(let i=0;i<2;i++)win(c,XCE+14+i*56,Y+D1-WH1-92,46,60,['#9ed4ee','#d9f1e4']);
+  if(f===0){
    // 정문
    const gx=LOB.x+LOB.w/2,gy=Y+D2;c.fillStyle='#c9b896';c.fillRect(gx-90,gy+8,180,110);c.fillStyle='rgba(120,90,50,.18)';for(let i=0;i<4;i++)c.fillRect(gx-90,gy+30+i*26,180,2)}
   for(const r of ROOMS)if(r.f===f&&r.x<x1&&r.x+r.w>x0){c.fillStyle=FP[FLR[r.k]];c.fillRect(r.x,r.y,r.w,r.h);drawFloorArt(c,r)}
-  for(const x of f?[X0,XB0]:[X0]){c.fillStyle=TONE[f].d;c.beginPath();c.roundRect(x-52,Y+350,40,60,9);c.fill();txt(c,f+1,x-32,Y+372,F9(26),'#fff');txt(c,'층',x-32,Y+396,F9(14),'#fff')}
-  for(const[n,a,b]of DONG){const m=n==='상상동'?LOB.x+LOB.w/2:(a+b)/2;for(const x of b-a>1300?[m-330,m+330]:[f?m:m-300]){c.globalAlpha=.3;txt(c,n,x,Y+417,F9(28),TONE[f].d);c.globalAlpha=1}}}
+  for(const x of[X0]){c.fillStyle=TONE[f].d;c.beginPath();c.roundRect(x-52,Y+350,40,60,9);c.fill();txt(c,f+1,x-32,Y+372,F9(26),'#fff');txt(c,'층',x-32,Y+396,F9(14),'#fff')}
+  for(const[n,a,b]of DONG){const m=n==='상상동'?LOB.x+LOB.w/2:(a+b)/2;for(const x of b-a>1300?[m-330,m+330]:[f?m:m-300]){c.globalAlpha=.3;txt(c,n,X0+440+420*Math.round((x-X0-440)/420),Y+417,F9(28),TONE[f].d);c.globalAlpha=1}}}
 }
 function drawFloorArt(c,r){const{x,y,w,h,k}=r,cx=x+w/2,cy=y+h/2;
  if(k==='stair'){for(const[a,up]of[[x+10,1],[x+84,0]]){const f=r.f+(up?1:-1),open=f>=0&&f<NF&&(!G||(r.x+80>G.zone.x0&&r.x+80<G.zone.x1));if(f<0||f>=NF)continue;for(let i=0;i<9;i++){const q=up?235-i*15:165-i*14;c.fillStyle=`rgb(${q},${q-4},${q-14})`;c.fillRect(a,y+150-i*17,66,17);c.fillStyle='rgba(60,60,50,.25)';c.fillRect(a,y+150-i*17+14.5,66,2.5)}
@@ -1270,10 +1270,10 @@ function edgeArrow(c,x,y,icon,col,label){const sx=(x-cam.x)*ZV+W/2,sy=(y-cam.y)*
 /* 작은 지도 */
 let MM=null;
 function mmBase(){const z=G.zone,lim=H<480?104:150,mw=clamp(W*.24,176,290),key=G.zk+lim+'.'+Math.round(mw);if(MM&&MM.key===key)return MM;const w=z.x1-z.x0,h=z.y1-z.y0,k=Math.min(mw/w,lim/h),r=2,c2=document.createElement('canvas');c2.width=w*k*r;c2.height=h*k*r;const c=c2.getContext('2d');c.scale(r*k,r*k);c.translate(-z.x0,-z.y0);c.fillStyle='#39505a';c.fillRect(z.x0,z.y0,w,h);
- for(let f=0;f<NF;f++){c.fillStyle='#fff8e8';for(const[a,b]of f?[[X0,XCE],[XB0,X1]]:[[X0,X1]])c.fillRect(a,FY[f],b-a,D2);if(!f){c.fillStyle='#39505a';c.fillRect(XCE,FY[0],GAP,D1)}for(const q of ROOMS)if(q.f===f){c.fillStyle=q.k==='jail'?'#ffd56b':q.k==='stair'?'#a8b9c0':q.k==='shut'?'#7d8a90':q.open?'#fff8e8':TONE[f].w;c.fillRect(q.x,q.y,q.w,q.h);if(!q.open&&q.k!=='shut'){c.strokeStyle=TONE[f].d;c.lineWidth=16;c.strokeRect(q.x,q.y,q.w,q.h);c.fillStyle='#fff8e8';for(const d of q.doors)c.fillRect(d-34,q.y+q.h-10,68,20)}}}
+ for(let f=0;f<NF;f++){c.fillStyle='#fff8e8';c.fillRect(X0,FY[f],X1-X0,D2);c.fillStyle='#39505a';c.fillRect(XCE,FY[f],GAP,D1);for(const q of ROOMS)if(q.f===f){c.fillStyle=q.k==='jail'?'#ffd56b':q.k==='stair'?'#a8b9c0':q.k==='shut'?'#7d8a90':q.open?'#fff8e8':TONE[f].w;c.fillRect(q.x,q.y,q.w,q.h);if(!q.open&&q.k!=='shut'){c.strokeStyle=TONE[f].d;c.lineWidth=16;c.strokeRect(q.x,q.y,q.w,q.h);c.fillStyle='#fff8e8';for(const d of q.doors)c.fillRect(d-34,q.y+q.h-10,68,20)}}}
  return MM={key,cv:c2,w:w*k,h:h*k,k,z}}
 function drawMini(c){const m=mmBase(),x=10,y=H-m.h-12,D=G.D,me=G.me,P2=(ex,ey)=>[x+(ex-m.z.x0)*m.k,y+(ey-m.z.y0)*m.k];c.save();c.fillStyle='#1d3a43';c.beginPath();c.roundRect(x-4,y-4,m.w+8,m.h+8,10);c.fill();c.beginPath();c.roundRect(x,y,m.w,m.h,7);c.clip();c.drawImage(m.cv,x,y,m.w,m.h);
- {const f=FL(me.y),ca=f&&inC(me.x),xa=f&&!ca?XB0:X0,xb=ca?XCE:X1,[a,b]=P2(xa,FY[f]);c.strokeStyle='#ffc83d';c.lineWidth=2.5;c.strokeRect(a-1,b-1,(xb-xa)*m.k+2,D2*m.k+2);for(let g=0;g<NF;g++){const q=teacher(g,dnowF()),[u,v]=P2(q.x,q.y);c.fillStyle='#3a8f5c';ci(c,u,v,2.4)}}
+ {const f=FL(me.y),[a,b]=P2(X0,FY[f]);c.strokeStyle='#ffc83d';c.lineWidth=2.5;c.strokeRect(a-1,b-1,(X1-X0)*m.k+2,D2*m.k+2);for(let g=0;g<NF;g++){const q=teacher(g,dnowF()),[u,v]=P2(q.x,q.y);c.fillStyle='#3a8f5c';ci(c,u,v,2.4)}}
  {const[bx,by]=P2(BELL.x,BELL.y);c.fillStyle='#ffc83d';c.strokeStyle='#1d3a43';c.lineWidth=1.5;c.beginPath();c.arc(bx,by,4+(G.nJ>0?Math.sin(AT*6)*1.2:0),0,TAU);c.fill();c.stroke()}
  for(const e of G.ents.values()){if(e===me)continue;let sh=e.tm===me.tm||e.s.j;if(!sh&&me.tm==='c')sh=me.radar>D||pulse(D);if(!sh)continue;const[a,b]=P2(e.x,e.y);c.fillStyle='#fff';ci(c,a,b,3.7);c.fillStyle=COL[e.tm];ci(c,a,b,2.7)}
  {const[a,b]=P2(me.x,me.y);c.fillStyle='#1d3a43';ci(c,a,b,6);c.fillStyle='#ffc83d';ci(c,a,b,4.4)}c.restore();
@@ -1282,7 +1282,7 @@ let QS=0,QB=0,qEl=null;
 function camera(dt){
  qEl=qEl||document.getElementById('quiz');{let t=0,b=0;if(G&&G.me&&!G.demo&&qEl.classList.contains('on')){const top=qEl.getBoundingClientRect().top;b=H-top;t=Math.max(0,H/2-Math.max(top*.5,top-190))}const k=Math.min(1,dt*6);QS+=(t-QS)*k;QB+=(b-QB)*k;if(QS<.5&&!t)QS=0;if(QB<.5&&!b)QB=0}
  if(G.demo){let t=null;for(const e of G.ents.values())if(e.tm==='c'&&e.tgt)t=t||e;t=G.camT&&G.ents.get(G.camT)?.tgt?G.ents.get(G.camT):t;if(t)G.camT=t.id;const q=t||[...G.ents.values()][0];const k=1-Math.exp(-dt*1.4);cam.x+=(q.x-cam.x)*k;cam.y+=(q.y-cam.y)*k;ZV+=(Z*.86-ZV)*Math.min(1,dt*3)}
- else if(G.me){const p=G.me,far=Math.hypot(p.x-cam.x,p.y-cam.y)>420,k=far?1:1-Math.exp(-dt*9);cam.x+=(p.x-cam.x)*k;cam.y+=(p.y+QS/ZV-cam.y)*k;ZV+=(Z-ZV)*Math.min(1,dt*4)}
+ else if(G.me){const p=G.me,far=Math.hypot(p.x-cam.x,p.y-cam.y)>900,k=far?1:1-Math.exp(-dt*9);cam.x+=(p.x-cam.x)*k;cam.y+=(p.y+QS/ZV-cam.y)*k;ZV+=(Z-ZV)*Math.min(1,dt*4)}
  else{const z=G.zone,tz=Math.min(W/(z.x1-z.x0+60),(H-88)/(z.y1-z.y0+70));ZV+=(tz-ZV)*Math.min(1,dt*4);const k=Math.min(1,dt*4);cam.x+=((z.x0+z.x1)/2-cam.x)*k;cam.y+=((z.y0+z.y1)/2-6-40/ZV-cam.y)*k;return}
  const hw=W/2/ZV,hh=H/2/ZV;cam.x=WW<hw*2?WW/2:clamp(cam.x,hw,WW-hw);cam.y=WH<hh*2?WH/2:clamp(cam.y,hh,WH-hh+QB/ZV)}
 function draw(){
@@ -1859,7 +1859,7 @@ const HOW=[
  ['cop','경찰','도둑에게 닿으면 잡아요. 도둑보다 조금 빨라요. 체육관 앞만 지키고 있으면 걸음이 느려지니 교실을 하나씩 살펴봐요.'],
  ['thief','도둑','먼저 12초 동안 흩어져요. 교실의 상자 집, 커튼, 화분 뒤에 숨을 수 있어요. 보석을 모으면 3점씩 얻어요.'],
  ['room','교실 안','다른 방에 있는 상대는 안 보여요. 문을 열고 들어가야 보여요. 도둑은 경찰이 가까이 오면 화면 가장자리가 파래져요.'],
- ['stairs','계단','초록 발판은 위층, 주황 발판은 아래층으로 가요. 동과 동 사이마다 계단이 있어요. C동은 1층 복도로만 건너갈 수 있어요.'],
+ ['stairs','계단','초록 발판은 위층, 주황 발판은 아래층으로 가요. 계속 위로 걸으면 같은 방향으로 계속 올라가거나 내려가요. 층마다 모든 동이 복도로 이어져 있어요.'],
  ['hush','순찰 선생님','복도를 천천히 오가요. 선생님 둘레의 초록 원 안에서는 누구나 살살 걸어야 해요.'],
  ['bell','쉬는 시간 종','잡힌 도둑은 3층 체육관에 갇혀요. 친구가 체육관 앞 종 옆에서 3초를 버티면 모두 풀려나요. 문제 5개를 맞혀도 나올 수 있어요. 종은 한 번 울리면 20초 쉬고, 마지막 30초에는 안 울려요.'],
  ['qbox','아이템','물음표 상자를 주우면 역할에 맞는 아이템이 하나 나와요.'],
