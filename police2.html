@@ -63,19 +63,20 @@ canvas#cv{position:fixed;inset:0;display:block;touch-action:none}
 .plc[aria-pressed=true]{background:#fffdf5;box-shadow:0 0 0 4px var(--yel),0 9px 0 1px var(--ink)}
 .plc[aria-pressed=true]::after{content:"";position:absolute;right:-7px;top:-11px;width:27px;height:27px;border-radius:50%;border:3px solid var(--ink);background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231d3a43' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.4 3.4L15 6.6'/%3E%3C/svg%3E") center/78% no-repeat}
 .plc:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body[data-mp=ri] .how{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 4px}
 body[data-mp=cho] .how{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px 4px}
 body[data-mp=cho] .how button{font-size:13px}
 body[data-mp=cho] .md{width:clamp(46px,11.5vw,56px)}
 .tip{min-height:104px}
 .pwhere{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-weight:700}.pwhere img{width:28px;height:28px}
-@media (max-width:560px){.intro{gap:12px}body[data-mp=cho] .how{grid-template-columns:repeat(4,minmax(0,1fr))}.plc{padding:6px 9px;gap:7px}.plc img{width:38px;height:38px}}
+@media (max-width:560px){.intro{gap:12px}body[data-mp] .how{grid-template-columns:repeat(4,minmax(0,1fr))}.plc{padding:6px 9px;gap:7px}.plc img{width:38px;height:38px}}
 @media (max-width:360px){.plc small{display:none}}
 @media (max-width:639px) and (max-height:740px){.sup{display:none}.intro{gap:10px}.intro h1{font-size:44px}.how{gap:6px 4px!important}.md{width:42px!important}.how button{gap:4px;font-size:12.5px!important}.tip{min-height:0;padding:8px 11px}.tip>img{width:42px}.tip p{font-size:14px;line-height:1.4}.gos .btn{padding:8px 8px}.minor{gap:6px}}
 @media (max-height:680px) and (min-width:640px){
  .sup{display:none}.intro h1{font-size:clamp(40px,13vh,60px)}
  .intro{width:min(900px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto auto 1fr;gap:12px 22px;align-items:center;justify-items:center}
  .intro h1{grid-column:1;grid-row:1}.places{grid-column:1;grid-row:2}.gos{grid-column:1;grid-row:3}.minor{grid-column:1;grid-row:4}
- .how{grid-column:2;grid-row:1/3;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 6px!important}body[data-mp=cho] .how{grid-template-columns:repeat(4,minmax(0,1fr))!important}.tip{grid-column:2;grid-row:3/5;min-height:0}
+ .how{grid-column:2;grid-row:1/3;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 6px!important}.tip{grid-column:2;grid-row:3/5;min-height:0}
  .gos .btn{font-size:21px;word-break:keep-all}.md{width:44px!important}.plc{padding:5px 8px;gap:6px}.plc img{width:34px;height:34px}.plc b{font-size:18px}.plc small{font-size:11.5px}.tip p{font-size:14px}}
 </style>
 <section id="start">
@@ -671,6 +672,7 @@ Object.assign(IC,{
 });
 
 IC.town=c=>{c.fillStyle='#8fc873';el(c,0,17,22,5);c.fillStyle='#fff6e6';c.fillRect(-17,-16,15,33);c.fillStyle='#e9d8bd';c.fillRect(-2,-8,13,25);c.fillStyle='#c9764d';c.fillRect(-18,-19,17,4);c.fillRect(-3,-11,15,4);c.fillStyle='#5aa9d6';for(const y of[-11,-3,5])for(const x of[-14,-8])c.fillRect(x,y,4,5);for(const y of[-3,5])for(const x of[1,6])c.fillRect(x,y,3.5,5);c.fillStyle='#7a5636';c.fillRect(14,8,3,9);c.fillStyle='#3f9a52';ci(c,15.5,3,7)};
+IC.szone=c=>{c.fillStyle='#ffc61a';c.strokeStyle='#1d3a43';c.lineWidth=2.4;c.lineJoin='round';c.beginPath();c.moveTo(0,-19);c.lineTo(17,-6);c.lineTo(17,17);c.lineTo(-17,17);c.lineTo(-17,-6);c.closePath();c.fill();c.stroke();c.fillStyle='#fff';ci(c,0,4,11);c.strokeStyle='#e0442e';c.lineWidth=3.4;c.beginPath();c.arc(0,4,9.6,0,TAU);c.stroke();txt(c,'30',0,4.6,'900 10px "Noto Sans KR",sans-serif','#1d3a43')};
 
 /* ---------- 화면 ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -1441,7 +1443,7 @@ function mkGame(o){
 function slots(kind,D,out){const n=kind==='b'?G.nBox:G.nGem,tk=kind==='b'?G.taken:G.gtaken,sp=G.spots;out.length=0;for(let k=0;k<n;k++){const e=Math.floor((D+k*Math.floor(EP/n))/EP);if(tk.has(k+'.'+e))continue;const i=Math.floor(hashN(G.seed+(kind==='b'?0:5000),k,e)*sp.length)%sp.length;out.push({k,e,x:sp[i][0],y:sp[i][1]})}return out}
 const boxL=[],gemL=[];
 
-function safeSpot(minD){const cs=cops();let best=null,bs=-1;for(let i=0;i<26;i++){const[x,y]=pick(G.spots),dc=cs.reduce((m,c)=>Math.min(m,Math.hypot(c.x-x,c.y-y)),2000),db=Math.hypot(x-BELL.x,y-BELL.y);if(db<430)continue;const s=Math.min(dc,900)-Math.max(0,db-1500)*.4;if(s>bs){bs=s;best=[x,y]}if(dc>minD&&db<1500)break}return best||G.zone.st}
+function safeSpot(minD){const cs=cops();let best=null,bs=-1;for(let i=0;i<26;i++){const[x,y]=pick(G.spots),dc=cs.reduce((m,c)=>Math.min(m,Math.hypot(c.x-x,c.y-y)),2000),db=Math.hypot(x-BELL.x,y-BELL.y);if(db<430||inSZ(x,y))continue;const s=Math.min(dc,900)-Math.max(0,db-1500)*.4;if(s>bs){bs=s;best=[x,y]}if(dc>minD&&db<1500)break}return best||G.zone.st}
 function jailSpot(){return[JAIL.x+70+Math.random()*(JAIL.w-140),JAIL.y+80+Math.random()*(JAIL.h-130)]}
 function snap(e,x,y){e.x=x;e.y=y;e.vx=e.vy=0;e.path=null;e.goal=null;e.lp=''}
 
@@ -1506,7 +1508,7 @@ function step(e,dt,D){
  const s=e.s,cop=e.tm==='c',ch=chasing(D);
  let v=(cop?V_C:V_T)*(e.bot?.95:1);
  if(s.j)v*=.8;if(s.sp>D)v*=1.42;if(s.sl>D)v*=.45;
- if(cop&&ch){const near=Math.hypot(e.x-BELL.x,e.y-BELL.y)<330;e.camp=clamp(e.camp+(near?dt:-dt*1.6),0,8);if(e.camp>6){v*=.55;if(isMe(e)&&!e.campW){e.campW=1;toast('학교 앞에 오래 있으면 걸음이 느려져요. 도둑을 찾아가요',3000)}}else if(e.camp<3)e.campW=0}
+ const sz=!s.j&&inSZ(e.x,e.y);if(sz){v*=cop?SZ.c:SZ.t;if(!e.sz&&isMe(e)&&D>(e.szT||0)&&!(cop&&!ch)){e.szT=D+250;toast(cop?'스쿨존이에요! 경찰은 조금 더 느려요':'스쿨존이에요! 천천히 걸어요',2200)}}e.sz=sz;
  if(s.fz>D||(cop&&D<PREP)||D<0||G.end)v=0;
  const l=Math.hypot(e.ix,e.iy);let mx=0,my=0;if(l>.12&&v>0){const k=l>1?1/l:1;mx=e.ix*k;my=e.iy*k}
  const ox=e.x,oy=e.y;e.x+=mx*v*dt;e.y+=my*v*dt;collide(e,s.j);
@@ -1619,6 +1621,35 @@ function seenAlpha(e,D){
  if(v.tm==='t')return e.s.hd>D?.5:1;
  if(e.s.hd>D)return 0;if(e.s.rv>D||v.radar>D)return 1;
  return Math.hypot(v.x-e.x,v.y-e.y)>95&&bushAt(e.x,e.y)?0:1}
+
+/* ---------- 스쿨존: 학교 둘레 노란 구역에서는 모두 천천히 ---------- */
+const SZ={x0:3000,y0:1680,x1:WW+80,y1:2426,r:90,t:.6,c:.55};         // t, c: 도둑과 경찰 걸음이 줄어드는 비율
+const inSZ=(x,y)=>x>SZ.x0&&x<SZ.x1&&y>SZ.y0&&y<SZ.y1;
+/* 학교 앞길을 잘게 나눠 스쿨존에 들어오고 나가는 자리를 찾아요 */
+const SZR=(()=>{const P=ROADS[3].pts,L=[];for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[c,d]=P[i+1],n=Math.ceil(Math.hypot(c-a,d-b)/8);for(let k=0;k<n;k++)L.push([a+(c-a)*k/n,b+(d-b)*k/n])}const I=L.filter(([x,y])=>inSZ(x,y));
+ const at=q=>{const i=Math.round(q*(I.length-1)),p=I[i],a=I[Math.max(0,i-4)],b=I[Math.min(I.length-1,i+4)];let g=Math.atan2(b[1]-a[1],b[0]-a[0]);if(Math.cos(g)<0)g+=Math.PI;return{x:p[0],y:p[1],a:g}};return{at}})();
+const SZT=[.9].map(q=>SZR.at(q)),SZN=SZR.at(.655),SZX=SZR.at(.5);
+const SZS=[[.05,70]].map(([q,d])=>{const p=SZR.at(q);return{x:p.x-Math.sin(p.a)*d,y:p.y+Math.cos(p.a)*d}}).concat([{x:SZ.x0+4,y:1912},{x:2934,y:2366}]);
+const szPath=c=>{c.beginPath();c.roundRect(SZ.x0,SZ.y0,SZ.x1-SZ.x0,SZ.y1-SZ.y0,SZ.r)};
+function drawSZ(c,x0,x1,y0,y1){if(x1<SZ.x0-40||y1<SZ.y0-40||y0>SZ.y1+40)return;
+ c.save();szPath(c);c.clip();c.beginPath();c.rect(SZ.x0,SZ.y0,SZ.x1-SZ.x0,SZ.y1-SZ.y0);c.rect(JAIL.x,JAIL.y,JAIL.w,JAIL.h);c.fillStyle='rgba(255,208,44,.6)';c.fill('evenodd');
+ const q=ROADS[3],line=()=>{c.beginPath();q.pts.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.stroke()};
+ c.beginPath();c.rect(SZ.x0,SZ.y0,SZ.x1-SZ.x0,SZ.y1-SZ.y0);c.rect(JAIL.x,JAIL.y,JAIL.w,JAIL.h);c.clip('evenodd');
+ c.strokeStyle='#fffdf0';c.lineWidth=q.w+8;line();c.strokeStyle='#e3a916';c.lineWidth=q.w;line();
+ // 건널목
+ c.save();c.translate(SZX.x,SZX.y);c.rotate(SZX.a);c.fillStyle='#fffdf0';for(let i=-3;i<=3;i++)c.fillRect(-26,i*9.4-2.9,52,5.8);c.restore();
+ // 길바닥 글씨
+ c.save();c.translate(SZN.x,SZN.y);c.rotate(SZN.a);txt(c,'어린이 보호구역',0,-9,F9(21),'#fffdf0');c.restore();
+ for(const p of SZT){c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle='#fffdf0';ci(c,0,0,26);c.strokeStyle='#e0442e';c.lineWidth=6;c.beginPath();c.arc(0,0,22,0,TAU);c.stroke();txt(c,'30',0,1,F9(22),'#1d3a43');c.restore()}
+ c.restore();
+ szPath(c);c.strokeStyle='#f2b100';c.lineWidth=13;c.stroke();c.strokeStyle='#fffdf0';c.lineWidth=4;c.setLineDash([26,22]);c.stroke();c.setLineDash([])}
+/* 스쿨존 표지판 */
+function szSign(c,x,y){c.fillStyle='rgba(20,60,20,.2)';el(c,x,y,15,4);c.fillStyle='#7d8a91';c.fillRect(x-3,y-92,6,92);
+ c.fillStyle='#ffc61a';c.strokeStyle='#1d3a43';c.lineWidth=2.5;c.beginPath();c.moveTo(x,y-138);c.lineTo(x+29,y-117);c.lineTo(x+29,y-78);c.lineTo(x-29,y-78);c.lineTo(x-29,y-117);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#fff';ci(c,x,y-104,16);c.strokeStyle='#e0442e';c.lineWidth=4;c.beginPath();c.arc(x,y-104,14,0,TAU);c.stroke();txt(c,'30',x,y-103,F9(14),'#1d3a43');
+ c.fillStyle='#fff';c.strokeStyle='#1d3a43';c.lineWidth=2;c.beginPath();c.roundRect(x-31,y-77,62,21,5);c.fill();c.stroke();txt(c,'스쿨존',x,y-66,F9(14),'#1d3a43');if(SEA.snow){c.fillStyle='#fff';tri(c,x-29,y-117,x+29,y-117,x,y-141)}}
+/* 스쿨존 안에 있을 때 내 머리 위에 뜨는 표시 */
+function sz30(c,y){c.fillStyle='#fff';ci(c,0,y,14);c.strokeStyle='#e0442e';c.lineWidth=4;c.beginPath();c.arc(0,y,12,0,TAU);c.stroke();txt(c,'30',0,y+1,F9(12),'#1d3a43')}
 
 function ambient(dt,lv){
  AT+=dt;
@@ -1775,7 +1806,7 @@ function drawEnt(c,e,t,es){
  if(s.sl>D){c.strokeStyle='rgba(47,143,179,.9)';c.lineWidth=1.8;for(let i=-20;i<=20;i+=10){ln(c,i,-44,i*.8,-2);}for(let j=-40;j<0;j+=11)ln(c,-22,j,22,j+3)}
  if(s.fz>D&&!slip){c.fillStyle='#ffd43b';for(let i=0;i<3;i++){const an=t*5+i*TAU/3;star(c,2+Math.cos(an)*17,top-9+Math.sin(an)*5,6,2.6)}}
  if(slip){c.fillStyle='#ffd43b';for(let i=0;i<3;i++){const an=t*7+i*TAU/3;star(c,e.dir*30+Math.cos(an)*14,-22+Math.sin(an)*5,6,2.6)}}
- if(!G.demo){c.font=F9(13);const w=c.measureText(e.nick).width+16,ty=top-(s.sh>D?24:19);c.fillStyle=me?'#ffc83d':COL[e.tm];c.beginPath();c.roundRect(-w/2,ty-10,w,20,7);c.fill();if(me){c.strokeStyle='#1d3a43';c.lineWidth=2;c.stroke()}c.textAlign='center';c.textBaseline='middle';c.fillStyle=me?'#1d3a43':'#fff';c.fillText(e.nick,0,ty+1);c.textBaseline='alphabetic'}
+ if(!G.demo){c.font=F9(13);const w=c.measureText(e.nick).width+16,ty=top-(s.sh>D?24:19);c.fillStyle=me?'#ffc83d':COL[e.tm];c.beginPath();c.roundRect(-w/2,ty-10,w,20,7);c.fill();if(me){c.strokeStyle='#1d3a43';c.lineWidth=2;c.stroke()}c.textAlign='center';c.textBaseline='middle';c.fillStyle=me?'#1d3a43':'#fff';c.fillText(e.nick,0,ty+1);c.textBaseline='alphabetic';if(me&&e.sz&&!G.end)sz30(c,ty-28)}
  c.restore();c.globalAlpha=1;
  if(e.cry>0&&!G.demo)bubble(c,e.x+8,e.y+top*es-44,'잡혔다!','#e0443a',Math.min(1,e.cry*3)*.9*es)}
 function drawFx(c,under){for(const f of G.fx){const k=f.t/f.life;
@@ -1786,7 +1817,7 @@ function drawFx(c,under){for(const f of G.fx){const k=f.t/f.life;
 function drawZone(c){const z=G.zone;if(z===ZONES.b)return;const p=()=>{c.beginPath();c.rect(-900,-900,WW+1800,WH+1800);c.rect(z.x0,z.y0,z.x1-z.x0,z.y1-z.y0)};c.fillStyle='rgba(20,45,52,.42)';p();c.fill('evenodd');c.lineWidth=10;c.strokeStyle='#fff';c.strokeRect(z.x0,z.y0,z.x1-z.x0,z.y1-z.y0);c.strokeStyle='#e0533d';c.setLineDash([34,34]);c.strokeRect(z.x0,z.y0,z.x1-z.x0,z.y1-z.y0);c.setLineDash([])}
 function drawWorld(t){
  const c=ctx,hw=W/2/ZV,hh=H/2/ZV,x0=cam.x-hw-60,x1=cam.x+hw+60,y0=cam.y-hh-80,y1=cam.y+hh+80,es=watching()?clamp(.72/ZV,1,2.7):1;
- drawLand(c,t,x0,x1,y0,y1);
+ drawLand(c,t,x0,x1,y0,y1);drawSZ(c,x0,x1,y0,y1);
  if(!G)return;
  const D=G.D||0;
  drawRing(c,t);drawFx(c,true);
@@ -1798,11 +1829,11 @@ function drawWorld(t){
  for(const b of BUSH)if(b.x>x0-90&&b.x<x1+90&&b.y>y0-60&&b.y<y1+110)Lz.push([b.y+30,2,b]);
  for(const b of WADERS)if(b.alt<3&&b.x>x0&&b.x<x1&&b.y>y0&&b.y<y1+70)Lz.push([b.y,1,b]);
  for(const e of G.ents.values())if(e.x>x0-60&&e.x<x1+60&&e.y>y0-60&&e.y<y1+120)Lz.push([e.y,3,e]);
- for(const f of FENCE)Lz.push([f[1],4,f]);Lz.push([BELL.y-40,5,0]);
+ for(const f of FENCE)Lz.push([f[1],4,f]);Lz.push([BELL.y-40,5,0]);for(const q of SZS)if(q.x>x0-60&&q.x<x1+60&&q.y>y0&&q.y<y1+150)Lz.push([q.y,7,q]);
  // 옆 울타리는 세로로 이어져서 조각으로 나눠 앞뒤를 맞춰요
  for(let y=JAIL.y+4;y<JAIL.y+JAIL.h-1;y+=30.4)for(const x of[JAIL.x,JAIL.x+JAIL.w])Lz.push([y+30,6,[x,y]]);
  Lz.sort((a,b)=>a[0]-b[0]);
- for(const[,k,o]of Lz){if(k===0)drawTall(c,o,t,!G.demo&&!!G.me);else if(k===1)drawWader(c,o,t);else if(k===2)drawBush(c,o);else if(k===3)drawEnt(c,o,t,es);else if(k===4)fence(c,...o);else if(k===5)drawBell(c,t);else{const[x,y]=o,y2=Math.min(y+30.4,JAIL.y+JAIL.h);c.strokeStyle='#2f8f6a';c.lineWidth=4;for(const h of[12,30])ln(c,x,y-h,x,y2-h);c.fillStyle='#3aa57c';c.fillRect(x-2.5,y2-38,5,38);ci(c,x,y2-39,3.6)}}
+ for(const[,k,o]of Lz){if(k===0)drawTall(c,o,t,!G.demo&&!!G.me);else if(k===1)drawWader(c,o,t);else if(k===2)drawBush(c,o);else if(k===3)drawEnt(c,o,t,es);else if(k===4)fence(c,...o);else if(k===5)drawBell(c,t);else if(k===7)szSign(c,o.x,o.y);else{const[x,y]=o,y2=Math.min(y+30.4,JAIL.y+JAIL.h);c.strokeStyle='#2f8f6a';c.lineWidth=4;for(const h of[12,30])ln(c,x,y-h,x,y2-h);c.fillStyle='#3aa57c';c.fillRect(x-2.5,y2-38,5,38);ci(c,x,y2-39,3.6)}}
  drawFx(c,false);
  for(const b of WADERS)if(b.alt>=3&&b.x>x0-60&&b.x<x1+60&&b.y>y0&&b.y<y1+100)drawWader(c,b,t);
  for(const f of SKY)for(const b of f.birds){const bx=f.x+b.ox*f.dir,by=f.y+b.oy;if(bx<x0-40||bx>x1+40)continue;c.fillStyle='rgba(20,50,20,.1)';el(c,bx-12,by+70,13,3);if(f.eg)drawEgretFly(c,bx,by,1.3,Math.sin(t*6+f.ph+b.oy*.08),f.dir);else drawGoose(c,bx,by,1.25,Math.sin(t*7+f.ph+b.oy*.08),f.dir,false)}
@@ -1815,7 +1846,7 @@ function edgeArrow(c,x,y,icon,col,label){const sx=(x-cam.x)*ZV+W/2,sy=(y-cam.y)*
 let MM=null;
 function mmBase(){const z=G.zone,key=season+G.zk;if(MM&&MM.key===key)return MM;const w=z.x1-z.x0,h=z.y1-z.y0,k=Math.min(168/w,132/h),r=2,c2=document.createElement('canvas');c2.width=w*k*r;c2.height=h*k*r;const c=c2.getContext('2d');c.scale(r*k,r*k);c.translate(-z.x0,-z.y0);c.fillStyle=SEA.grass;c.fillRect(z.x0,z.y0,w,h);c.fillStyle=SEA.riv[1];c.fillRect(0,0,WW,RIV);c.lineCap='round';c.lineJoin='round';c.strokeStyle=SEA.riv[1];c.lineWidth=56;c.beginPath();CANAL.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.stroke();c.fillStyle='#b98a5a';for(const b of BRIDGES)c.fillRect(b-40,canalY(b)-50,80,100);
  for(const q of ROADS){c.strokeStyle='#8a9298';c.lineWidth=q.w+16;c.beginPath();q.pts.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.stroke()}
- c.fillStyle=SEA.snow?'#c9bda4':'#e9dfc8';for(const b of BLOCKS)c.fillRect(b.x0,b.y0-34,b.x1-b.x0,b.y1-b.y0+44);c.fillStyle=season==='summer'||season==='spring'?'#5d8a3c':'#a58b4c';for(const b of BUSH)el(c,b.x,b.y,66,46);
+ c.save();szPath(c);c.fillStyle='rgba(255,200,30,.72)';c.fill();c.strokeStyle='#d99a00';c.lineWidth=20;c.stroke();c.restore();c.fillStyle=SEA.snow?'#c9bda4':'#e9dfc8';for(const b of BLOCKS)c.fillRect(b.x0,b.y0-34,b.x1-b.x0,b.y1-b.y0+44);c.fillStyle=season==='summer'||season==='spring'?'#5d8a3c':'#a58b4c';for(const b of BUSH)el(c,b.x,b.y,66,46);
  c.fillStyle='#e8875f';for(const p of PGS)c.fillRect(p.x,p.y,p.w,p.h);c.fillStyle='#ffe59a';c.fillRect(JAIL.x,JAIL.y,JAIL.w,JAIL.h);c.strokeStyle='#2f8f6a';c.lineWidth=22;c.strokeRect(JAIL.x,JAIL.y,JAIL.w,JAIL.h);
  return MM={key,cv:c2,w:w*k,h:h*k,k,z}}
 function drawMini(c){const m=mmBase(),x=10,y=H-m.h-12,D=G.D,me=G.me,P2=(ex,ey)=>[x+(ex-m.z.x0)*m.k,y+(ey-m.z.y0)*m.k];c.save();c.fillStyle='#1d3a43';c.beginPath();c.roundRect(x-4,y-4,m.w+8,m.h+8,10);c.fill();c.beginPath();c.roundRect(x,y,m.w,m.h,7);c.clip();c.drawImage(m.cv,x,y,m.w,m.h);
@@ -1894,9 +1925,10 @@ const seg=(k,list,cur,cls)=>`<div class="sg" role="group">${list.map(([v,n,c])=>
 
 /* 시작 화면 */
 const HOW=[
- ['cop','경찰','도둑에게 닿으면 잡아요. 도둑보다 조금 빨라요. 학교 앞만 지키고 있으면 걸음이 느려지니 마을을 누벼요.'],
+ ['cop','경찰','도둑에게 닿으면 잡아요. 도둑보다 조금 빨라요. 학교 둘레 노란 스쿨존에서는 걸음이 느려지니 마을을 누벼요.'],
  ['thief','도둑','먼저 12초 동안 흩어져요. 갈대밭에 숨으면 멀리 있는 경찰 눈에 안 보여요. 보석을 모으면 3점씩 얻어요.'],
  ['school','잡히면 학교로','잡힌 도둑은 향산초 운동장으로 가요. 거기서 문제 5개를 맞히면 스스로 나올 수 있어요.'],
+ ['szone','스쿨존','학교 둘레 노란 곳은 스쿨존이에요. 여기서는 모두 천천히 걸어요. 경찰은 도둑보다 조금 더 느려져서 구출 종 앞만 지키기 어려워요.'],
  ['bell','구출 종','안 잡힌 도둑이 학교 앞 구출 종 옆에서 3초를 버티면 갇힌 친구가 모두 풀려나요. 한 번 울리면 20초 쉬고, 마지막 30초에는 울리지 않아요.'],
  ['qbox','아이템','물음표 상자를 주우면 역할에 맞는 아이템이 하나 나와요.'],
  ['clock','이기는 법','도둑을 모두 가두면 바로 경찰 승리! 시간이 끝났을 때 절반 이상 갇혀 있어도 경찰 승리, 아니면 도둑 승리예요.']];
