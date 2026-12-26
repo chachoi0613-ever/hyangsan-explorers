@@ -221,7 +221,9 @@ label.fl{font-weight:700;font-size:14px;display:block;margin:4px 0 4px}
 @media (max-width:520px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lob{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .rcode{background:var(--yel);border:2.5px solid var(--ink);border-radius:10px;padding:0 12px;letter-spacing:4px}
-.plist{display:grid;gap:6px}
+.plist{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));max-height:min(46vh,420px);overflow:auto;padding:2px}
+.pcnt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px;padding:8px 12px;background:#eef7ff;border:2px solid #9cc9ee;border-radius:12px;font-weight:700}
+.pcnt b{color:#1d5fa8;font-size:1.15em}.pcnt .pm{font-size:13px;color:#5c7077}
 .pl{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #cfd6cc;border-radius:12px;padding:6px 10px}
 .pl img{width:34px;height:34px}
 .pl em{font-style:normal;font-size:12px;font-weight:700;background:var(--yel);border-radius:99px;padding:0 8px}
@@ -1521,14 +1523,14 @@ const P2P={peer:null,conns:new Map(),conn:null,timer:0,
   p.on('error',e=>{const t=e&&e.type;if(!done){done=true;clearTimeout(to);try{p.destroy()}catch(_){}no(new Error(t==='unavailable-id'?'taken':t||'error'));return}if(t==='peer-unavailable'&&this.joinFail)this.joinFail();else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){}})})},
  async create(){await this.lib();for(let i=0;i<5;i++){const code=newCode();try{await this.open(PFX+code)}catch(e){if(e.message==='taken')continue;throw e}
   NET.code=code;NET.host=true;NET.id=this.peer.id;NET.setMine({});this.peer.on('connection',c=>this.accept(c));this.timer=setInterval(()=>this.bcast(),250);return code}throw new Error('error')},
- accept(c){c.on('open',()=>{if(this.conns.size>=40){c.close();return}this.conns.set(c.peer,c)});
+ accept(c){c.on('open',()=>{if(this.conns.size>=ROOM_MAX-1){try{c.send({t:'full'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},400);return}this.conns.set(c.peer,c)});
   c.on('data',d=>{if(d&&d.t==='s'){NET.ps.set(c.peer,cleanState(Object.assign({},d.s,{host:false})));NET._changed()}});
   const gone=()=>{this.conns.delete(c.peer);if(NET.ps.delete(c.peer))NET._changed()};c.on('close',gone);c.on('error',gone)},
  bcast(){NET.setMine({});const msg={t:'all',ps:[...NET.ps.entries()].map(([id,s])=>[id,pack(s)]),meta:NET.meta};for(const c of this.conns.values())if(c.open)try{c.send(msg)}catch(e){}},
  async join(code){await this.lib();await this.open(null);NET.id=this.peer.id;
   await new Promise((ok,no)=>{let done=false;const fin=(e)=>{if(done)return;done=true;clearTimeout(to);this.joinFail=null;e?no(e):ok()};const to=setTimeout(()=>fin(new Error('nohost')),10000);this.joinFail=()=>fin(new Error('nohost'));
    const c=this.peer.connect(PFX+code,{serialization:'json',reliable:true});
-   c.on('open',()=>{this.conn=c;NET.code=code;NET.host=false;c.on('data',d=>NET._recvAll(d));c.on('close',()=>NET._lost());this.timer=setInterval(()=>{if(c.open)try{c.send({t:'s',s:NET._mine})}catch(e){}},200);fin()});
+   c.on('open',()=>{this.conn=c;NET.code=code;NET.host=false;c.on('data',d=>{if(d&&d.t==='full'){NET.full=1;return}NET._recvAll(d)});c.on('close',()=>{if(!NET.full)NET._lost()});this.timer=setInterval(()=>{if(c.open)try{c.send({t:'s',s:NET._mine})}catch(e){}},200);fin()});
    c.on('error',()=>fin(new Error('nohost')))})},
  start(){this.bcast()},
  leave(){clearInterval(this.timer);this.timer=0;try{this.conn&&this.conn.close()}catch(e){}for(const c of this.conns.values())try{c.close()}catch(e){}this.conns.clear();try{this.peer&&this.peer.destroy()}catch(e){}this.peer=null;this.conn=null}
@@ -1551,7 +1553,7 @@ const FB={db:null,uid:'',refs:[],timer:0,me:null,
  async auth(){const a=firebase.auth();if(a.authStateReady)await a.authStateReady();if(a.currentUser){this.uid=a.currentUser.uid;return}const r=FIREBASE.google?await a.signInWithPopup(new firebase.auth.GoogleAuthProvider()):await a.signInAnonymously();this.uid=r.user.uid;if(FIREBASE.google&&!nick&&r.user.displayName)nick=cleanNick(r.user.displayName)},
  room(code){return this.db.ref('hstaxtown/rooms/'+code)},
  async create(){await this.lib();await this.auth();for(let i=0;i<6;i++){const code=newCode(),mr=this.room(code).child('meta'),m=(await mr.get()).val();if(m)continue;try{await mr.set({host:this.uid,t:Date.now(),go:0})}catch(e){continue}mr.onDisconnect().remove();NET.host=true;await this.enter(code);return code}throw new Error('error')},
- async join(code){await this.lib();await this.auth();const m=(await this.room(code).child('meta').get()).val();if(!m)throw new Error('nohost');NET.host=false;await this.enter(code)},
+ async join(code){await this.lib();await this.auth();const r=this.room(code),m=(await r.child('meta').get()).val();if(!m)throw new Error('nohost');if((await r.child('ps').get()).numChildren()>=ROOM_MAX)throw new Error('full');NET.host=false;await this.enter(code)},
  async enter(code){NET.code=code;NET.id=this.uid;const r=this.room(code),me=r.child('ps/'+this.uid);me.onDisconnect().remove();await me.set(cleanState(Object.assign({},NET._mine,{host:NET.host})));this.me=me;
   const ps=r.child('ps'),mt=r.child('meta');
   const f1=ps.on('value',s=>{const v=s.val()||{};NET.ps=new Map(Object.entries(v).slice(0,40).map(([id,st])=>[id,cleanState(st)]));NET._changed()});
@@ -1564,7 +1566,7 @@ const FB={db:null,uid:'',refs:[],timer:0,me:null,
 const CRM={rns:null,room:null,unsub:null,timer:0,had:false,
  async rn(){if(!this.rns)this.rns=await window.claude.use('room');if(!this.rns)throw new Error('noroom');return this.rns},
  async create(){const r=await this.rn(),code=newCode();await this.enter(r,code,true);return code},
- async join(code){const r=await this.rn();await this.enter(r,code,false);for(let i=0;i<25&&!this.hostP();i++)await new Promise(ok=>setTimeout(ok,200));if(!this.hostP()){this.leave();throw new Error('nohost')}},
+ async join(code){const r=await this.rn();await this.enter(r,code,false);for(let i=0;i<25&&!this.hostP();i++)await new Promise(ok=>setTimeout(ok,200));if(!this.hostP()){this.leave();throw new Error('nohost')}if(this.room.peers().filter(p=>p.kind==='viewer'&&!(p.isMe&&p.sameTab)&&p.presence&&p.presence.nick).length>ROOM_MAX){this.leave();throw new Error('full')}},
  async enter(r,code,host){this.room=await r.join('txt-'+code);NET.code=code;NET.host=host;NET.id='me';this.had=false;this.unsub=this.room.onPeers(()=>this.sync(),()=>{});this.timer=setInterval(()=>this.pub(),150);this.pub();this.sync()},
  hostP(){if(!this.room)return null;const h=this.room.peers().find(p=>!(p.isMe&&p.sameTab)&&p.presence&&p.presence.host);return h?h.presence:null},
  pub(){if(!this.room)return;const m=cleanState(Object.assign({},NET._mine,{host:NET.host}));m.x=Math.round(m.x);m.y=Math.round(m.y);if(NET.host){m.go=NET.meta.go||0;m.cfg=NET.meta.cfg||null}this.room.presence(m).catch(()=>{})},
@@ -1574,29 +1576,30 @@ const CRM={rns:null,room:null,unsub:null,timer:0,had:false,
  leave(){clearInterval(this.timer);this.timer=0;try{this.unsub&&this.unsub()}catch(e){}try{this.room&&this.room.leave()}catch(e){}this.room=null;this.unsub=null}
 };
 const ADP={p2p:P2P,local:LOCAL,fb:FB,claude:CRM}[NETKIND];
+const ROOM_MAX=30;
 
 function myPres(extra){if(!ROOM)return;NET.setMine(Object.assign({nick:cleanNick(nick)||'탐험대원',ch:sel,host:isHost},extra))}
 function lobbyHTML(){
  const how=NETKIND==='claude'?'같은 방 코드로 들어와요. claude.ai에 로그인하고 이 게임을 공유받은 사람만 들어올 수 있어요.':NETKIND==='fb'?(FIREBASE.google?'구글 계정으로 로그인한 뒤 같은 방 코드로 들어와요.':'로그인 없이 같은 방 코드로 들어와요.'):'로그인 없이 같은 방 코드로 들어와요. 방을 만든 사람의 기기가 친구들을 이어 주니, 방장은 게임이 끝날 때까지 창을 닫지 마세요.';
- if(!ROOM)return`<div class="in"><h2 class="mt">온라인 방</h2><p class="sub">${how} 같은 향산리 지도를 함께 달리고, 괴물은 각자 막고, 끝나면 점수로 순위를 매겨요.</p>
+ if(!ROOM)return`<div class="in"><h2 class="mt">온라인 방</h2><p class="sub">${how} 같은 향산리 지도를 함께 달리고, 괴물은 각자 막고, 끝나면 점수로 순위를 매겨요. 한 방에 ${ROOM_MAX}명까지 들어올 수 있어요.</p>
  <label class="fl" for="nick">내 별명</label><input id="nick" class="tx" maxlength="8" autocomplete="off" value="${esc(nick)}" placeholder="예: 하늘">
  <h3 class="gh">탐험대원</h3><div class="mini">${CHARS.map((c,i)=>`<button class="btn mc${i===sel?' sel':''}" data-act="pick" data-v="${i}"><img src="${ICON['c_'+c.id]}" alt=""><span>${c.name}</span></button>`).join('')}</div>
  <div class="lob"><button class="btn y" data-act="mkroom">새 방 만들기</button><span>또는</span><input id="code" class="tx code" inputmode="numeric" maxlength="4" placeholder="방 코드" autocomplete="off" aria-label="방 코드 4자리"><button class="btn" data-act="joinroom">들어가기</button></div>
  <p class="sub" id="lmsg"></p>
  <div class="row"><button class="btn" data-act="home">뒤로</button></div></div>`;
- return`<div class="in"><h2 class="mt">방 코드 <span class="rcode">${esc(roomCode)}</span></h2><p class="sub">친구에게 방 코드를 알려 주세요. ${isHost?'모두 들어오면 출발을 눌러요. 계절, 시간, 난이도는 내 설정을 따라요.':'방장이 출발을 누르면 함께 시작해요.'}</p><div class="plist" id="plist"></div>
+ return`<div class="in"><h2 class="mt">방 코드 <span class="rcode">${esc(roomCode)}</span></h2><p class="sub">친구에게 방 코드를 알려 주세요. ${isHost?'모두 들어오면 출발을 눌러요. 계절, 시간, 난이도는 내 설정을 따라요.':'방장이 출발을 누르면 함께 시작해요.'}</p><p class="pcnt" id="pcnt" aria-live="polite"></p><div class="plist" id="plist"></div>
  <div class="row"><button class="btn" data-act="leaveroom">방 나가기</button>${isHost?'<button class="btn y big" data-act="gostart">모두 출발!</button>':'<span class="wait">방장을 기다리는 중</span>'}</div></div>`;
 }
 function openLobby(){if(NETKIND==='fb'&&!ROOM)FB.lib().catch(()=>{});state='lobby';$('start').classList.remove('off');$('hud').classList.remove('on');modal(lobbyHTML(),'wide');renderPlist()}
-function renderPlist(){const el=$('plist');if(!el||!ROOM)return;el.innerHTML=NET.list().map(({me,s})=>`<div class="pl"><img src="${ICON['c_'+CHARS[s.ch].id]}" alt=""><b>${esc(s.nick)}</b>${s.host?'<em>방장</em>':''}${me?'<em class="me">나</em>':''}<span>${s.st==='play'?'달리는 중':s.st==='over'?'끝':'기다리는 중'}</span></div>`).join('')||'<p class="sub">친구들을 기다리는 중이에요.</p>'}
-function errText(e){const m=String(e&&(e.code||e.message)||'');return m==='nohost'?'그 코드의 방을 찾지 못했어요. 방장이 방을 만들었는지, 코드가 맞는지 확인해 주세요.':m==='load'?'연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.':/^auth\//.test(m)?'로그인하지 못했어요. 다시 해 보세요.':'연결하지 못했어요. 잠시 뒤 다시 해 보거나, 학교 인터넷이 막고 있지 않은지 확인해 주세요.'}
+function renderPlist(){const el=$('plist');if(!el||!ROOM)return;{const pc=$('pcnt'),n=NET.list().length;if(pc)pc.innerHTML=`<span class="pn">👥 지금 <b>${n}명</b> 들어와 있어요</span><span class="pm">정원 ${ROOM_MAX}명${n>=ROOM_MAX?' · 가득 찼어요':''}</span>`}el.innerHTML=NET.list().map(({me,s})=>`<div class="pl"><img src="${ICON['c_'+CHARS[s.ch].id]}" alt=""><b>${esc(s.nick)}</b>${s.host?'<em>방장</em>':''}${me?'<em class="me">나</em>':''}<span>${s.st==='play'?'달리는 중':s.st==='over'?'끝':'기다리는 중'}</span></div>`).join('')||'<p class="sub">친구들을 기다리는 중이에요.</p>'}
+function errText(e){const m=String(e&&(e.code||e.message)||'');return m==='full'?`방이 가득 찼어요. 한 방에는 ${ROOM_MAX}명까지 들어갈 수 있어요. 다른 친구가 새 방을 만들어 나눠서 해 보세요.`:m==='nohost'?'그 코드의 방을 찾지 못했어요. 방장이 방을 만들었는지, 코드가 맞는지 확인해 주세요.':m==='load'?'연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.':/^auth\//.test(m)?'로그인하지 못했어요. 다시 해 보세요.':'연결하지 못했어요. 잠시 뒤 다시 해 보거나, 학교 인터넷이 막고 있지 않은지 확인해 주세요.'}
 async function enterRoom(code,host){
  if(busy)return;const msg=s=>{const m=$('lmsg');if(m)m.textContent=s};
  const n=$('nick');if(n){nick=cleanNick(n.value);try{localStorage.setItem('hs-tax2-tnick',nick)}catch(e){}}
  if(!nick&&!(NETKIND==='fb'&&FIREBASE.google)){msg('별명을 먼저 적어 주세요.');n&&n.focus();return}
  busy=true;msg(host?'방을 만드는 중이에요.':'방에 들어가는 중이에요.');
  NET._mine={nick:cleanNick(nick)||'탐험대원',ch:sel,st:'lobby',host};
- try{if(host)await NET.create();else await NET.join(code)}catch(e){busy=false;NET.leave();msg(errText(e));return}
+ try{if(host)await NET.create();else{NET.full=0;await NET.join(code);if(NETKIND==='p2p'||NETKIND==='local')for(let i=0;i<15&&!NET.full&&!NET.others().length;i++)await new Promise(ok=>setTimeout(ok,100));if(NET.full||NET.others().length>=ROOM_MAX)throw new Error('full')}}catch(e){busy=false;NET.leave();NET.full=0;msg(errText(e));return}
  busy=false;ROOM=NET;roomCode=NET.code;isHost=NET.host;myPres({st:'lobby'});openLobby();
 }
 NET.onChange=()=>{if(state==='lobby')renderPlist()};
@@ -1612,7 +1615,7 @@ function updFriends(dt){
  for(const k of FRS.keys())if(!seen.has(k))FRS.delete(k);
 }
 function roomRows(){return ROOM?NET.list().filter(p=>p.s.st==='play'||p.s.st==='over'||p.me).map(({me,s})=>({me,n:s.nick,sc:me&&G?G.score:s.sc,lv:me&&G?G.lvl:s.lv,st:me?(state==='over'?'over':'play'):s.st,ch:s.ch})).sort((a,b)=>b.sc-a.sc):[]}
-function roomList(){const el=$('rlist');if(!ROOM){el.textContent='';return}el.innerHTML=`<div class="lab">우리 방 ${esc(roomCode)}</div>`+roomRows().slice(0,6).map((r,i)=>`<div class="${r.me?'me':''}"><span>${i+1}. ${esc(r.n)}${r.st==='over'?' · 끝':''}</span><b>${r.sc}</b></div>`).join('')}
+function roomList(){const el=$('rlist');if(!ROOM){el.textContent='';return}el.innerHTML=`<div class="lab">우리 방 ${esc(roomCode)} · 👥 ${NET.list().length}명</div>`+roomRows().slice(0,6).map((r,i)=>`<div class="${r.me?'me':''}"><span>${i+1}. ${esc(r.n)}${r.st==='over'?' · 끝':''}</span><b>${r.sc}</b></div>`).join('')}
 function rankHTML(){return roomRows().map((r,i)=>`<div class="${r.me?'me':''}"><b>${i+1}</b><img src="${ICON['c_'+CHARS[r.ch].id]}" alt=""><strong>${esc(r.n)}</strong><small>Lv.${r.lv}${r.st==='play'?' · 아직 달리는 중':''}</small><span>${r.sc}점</span></div>`).join('')||'<p class="sub">함께한 친구가 없어요.</p>'}
 
 function act(a,v){
